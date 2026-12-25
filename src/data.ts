@@ -227,7 +227,7 @@ export const interests = ['Coding', 'AI/ML', 'Hackathons & events', 'Learning', 
 export type GalleryPhoto = { src: string; alt: string; category: string; caption: string; width: number; height: number; achievementId?: string };
 export const gallery: GalleryPhoto[] = [
   {
-    src: 'Codestrom 2k25 Prize Winner Moment.jpeg',
+    src: '/media/codestrom-2k25-winner.webp',
     alt: 'CODESTORM 2K25 prize winner moment',
     category: 'Hackathon',
     caption: 'CODESTORM 2K25 · Second Prize winner moment',
