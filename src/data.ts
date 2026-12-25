@@ -182,6 +182,9 @@ export const certificates: Certificate[] = [
 
 export type Achievement = { id: string; name: string; result: string; year: number; certificate?: string; project?: string; team?: string; announcement?: string; verification?: string };
 export const achievements: Achievement[] = [
+  { id: 'codesprint-2026', name: 'CodeSprint 2K26', result: 'Prize winner', year: 2026 },
+  { id: 'spec-hack-2026', name: 'SPEC Industry Hack 2K26', result: 'Prize winner', year: 2026, certificate: 'spec-hack-2026' },
+  { id: 'avinya-2026', name: 'Avinya 2.0 2K26', result: 'Prize winner', year: 2026, certificate: 'avinya-2026' },
   { id: 'avinya-2025', name: 'Avinya 2K25', result: 'Top 15 finish', year: 2025, certificate: 'avinya', project: 'pharmacare-pro', verification: repo('Drug-Interaction-Checker') },
   { id: 'codestorm-2025', name: 'CODESTORM 2K25', result: 'Prize winner', year: 2025, certificate: 'codestorm-2025' },
   { id: 'nyxora-2026', name: 'NYXORA 2K26', result: 'Participation documented', year: 2026, certificate: 'nyxora' },
@@ -232,7 +235,8 @@ export const gallery: GalleryPhoto[] = [
     category: 'Hackathon',
     caption: 'CodeSprint 2K26 · Winning moment',
     width: 1079,
-    height: 1349
+    height: 1349,
+    achievementId: 'codesprint-2026'
   },
   {
     src: '/media/spec-hack-2026-winner.webp',
@@ -240,7 +244,8 @@ export const gallery: GalleryPhoto[] = [
     category: 'Hackathon',
     caption: 'SPEC Industry Hack 2K26 · Winning moment',
     width: 1079,
-    height: 1349
+    height: 1349,
+    achievementId: 'spec-hack-2026'
   },
   {
     src: '/media/avinya-2026-winner.webp',
@@ -248,7 +253,8 @@ export const gallery: GalleryPhoto[] = [
     category: 'Hackathon',
     caption: 'Avinya 2.0 2K26 · Winning moment',
     width: 1278,
-    height: 1600
+    height: 1600,
+    achievementId: 'avinya-2026'
   },
   {
     src: '/media/codestrom-2k25-winner.webp',
