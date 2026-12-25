@@ -24,8 +24,12 @@ body[data-theme="lab"] {
   --glow: none;
   --glow2: none;
   --font-display: 'Space Grotesk', system-ui, sans-serif;
-  --font-body: system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', Consolas, monospace;
+  --type-body: clamp(.94rem, .91rem + .15vw, 1rem);
+  --type-heading: clamp(2.1rem, 1.55rem + 2.35vw, 3.7rem);
+  --type-item: clamp(1.25rem, 1.12rem + .65vw, 1.65rem);
+  --type-label: .75rem;
   --transition-main: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   --frame: 1160px;
   --gutter: clamp(16px, 4.6vw, 64px);
@@ -92,17 +96,95 @@ body[data-theme="lab"] {
   -webkit-text-fill-color: currentColor;
 }
 
+[data-theme="lab"] .section-heading {
+  margin-bottom: clamp(22px, 3.8vw, 44px);
+}
+
+[data-theme="lab"] .section-heading::before {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 2px;
+  margin-bottom: 13px;
+  background: var(--primary);
+}
+
 [data-theme="lab"] .section-title {
-  font-size: clamp(2rem, 4.2vw, 3.55rem);
-  font-weight: 600;
-  line-height: 1.05;
-  letter-spacing: -.045em;
+  display: block;
+  margin: 0 0 9px;
+  color: var(--text);
+  font: 600 var(--type-heading)/1.03 var(--font-display);
+  letter-spacing: -.055em;
+  text-wrap: balance;
 }
 
 [data-theme="lab"] .section-title::after { display: none; }
 [data-theme="lab"] .section-subtitle {
-  margin-bottom: 26px;
+  max-width: 64ch;
+  margin: 0;
+  color: var(--text2);
+  font: 400 var(--type-body)/1.55 var(--font-body);
   letter-spacing: 0;
+}
+
+[data-theme="lab"] :is(.edu-degree, .skill-cat-name, .cert-title, .activity-title, .form-title) {
+  color: var(--text);
+  font: 600 var(--type-item)/1.15 var(--font-display);
+  letter-spacing: -.03em;
+  text-transform: none;
+  text-wrap: pretty;
+}
+
+[data-theme="lab"] :is(.edu-inst, .cert-issuer, .cii-val) {
+  font: 500 var(--type-body)/1.45 var(--font-body);
+}
+
+[data-theme="lab"] :is(.about-bio, .stat-desc, .proj-desc, .edu-ach-item, .activity-desc, .contact-intro, .modal-text) {
+  color: var(--text2);
+  font: 400 var(--type-body)/1.65 var(--font-body);
+}
+
+[data-theme="lab"] .about-bio:first-child {
+  color: var(--text);
+  font: 500 clamp(1.18rem, 1.05rem + .55vw, 1.5rem)/1.4 var(--font-display);
+  letter-spacing: -.025em;
+}
+
+[data-theme="lab"] .contact-intro { margin-bottom: 24px; }
+
+[data-theme="lab"] :is(.edu-period, .cert-meta, .activity-status, .activity-tag, .cii-label, .fg label, .footer-heading) {
+  font: 500 var(--type-label)/1.45 var(--font-mono);
+  letter-spacing: .04em;
+}
+
+[data-theme="lab"] .cert-meta { flex-wrap: wrap; gap: 5px 12px; }
+[data-theme="lab"] :is(.cert-content, .activity-content) { min-width: 0; }
+[data-theme="lab"] :is(.cert-icon-box, .cert-verify-btn) { flex-shrink: 0; }
+[data-theme="lab"] .certs-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 22px);
+}
+
+[data-theme="lab"] .cert-card {
+  gap: clamp(10px, 1.7vw, 20px);
+  padding: clamp(14px, 2.2vw, 26px);
+}
+
+[data-theme="lab"] .edu-badge {
+  background: var(--bg);
+  border: 1px solid var(--border-glow);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+[data-theme="lab"] .edu-badge-val {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+[data-theme="lab"] .edu-badge-label {
+  color: var(--text2);
+  font: 500 var(--type-label)/1.45 var(--font-mono);
 }
 
 [data-theme="lab"] #home {
@@ -168,7 +250,7 @@ body[data-theme="lab"] {
 [data-theme="lab"] .hero-bio {
   max-width: 52ch;
   margin-bottom: 23px;
-  font-size: .98rem;
+  font-size: var(--type-body);
   line-height: 1.65;
 }
 
@@ -349,6 +431,20 @@ body[data-theme="lab"] {
 [data-theme="lab"] .cii-val { overflow-wrap: anywhere; }
 [data-theme="lab"] .footer-brand { color: var(--text); }
 
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-reveal {
+    animation: reveal-portfolio-content .48s cubic-bezier(.16, 1, .3, 1) var(--reveal-delay, 0ms) backwards;
+  }
+
+  .scroll-reveal:nth-child(3n + 2) { --reveal-delay: 55ms; }
+  .scroll-reveal:nth-child(3n) { --reveal-delay: 110ms; }
+
+  @keyframes reveal-portfolio-content {
+    from { opacity: .4; translate: 0 15px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+}
+
 @media (max-width: 960px) {
   [data-theme="lab"] .nav-hamburger { display: flex; }
   [data-theme="lab"] .nav-links {
@@ -368,6 +464,7 @@ body[data-theme="lab"] {
 
 @media (max-width: 650px) {
   [data-theme="lab"] .hero-grid,
+  [data-theme="lab"] .certs-grid,
   [data-theme="lab"] .project-card { grid-template-columns: minmax(0, 1fr); }
   [data-theme="lab"] .hero-img-wrap { justify-self: start; }
 }

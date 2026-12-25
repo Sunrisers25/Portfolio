@@ -37,7 +37,7 @@
 
   <!-- Google Fonts -->
   <link
-    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
@@ -976,13 +976,6 @@
     /* ─── SKILLS ─── */
     #skills {
       border-top: 1px solid var(--border);
-    }
-
-    .skills-intro {
-      font-size: 16px;
-      color: var(--text2);
-      margin-bottom: 40px;
-      line-height: 1.7;
     }
 
     .skills-categories {
@@ -2448,16 +2441,16 @@
         </div>
         <p class="hero-hello">Hello, I'm</p>
         <h1 class="hero-name">Naveen<br><span>Reddy</span></h1>
-        <div class="hero-role-wrap">And I'm a <span id="typewriter">AI &amp; ML Engineer</span><span class="blink">|</span></div>
+        <div class="hero-role-wrap"><span id="typewriter">AI &amp; ML Engineer</span><span class="blink" aria-hidden="true">|</span></div>
         <p class="hero-bio">Full-stack engineering student specializing in AI-driven healthcare diagnostics and advanced
           software architectures. Bridging complex ML models with high-fidelity, responsive user interfaces.</p>
         <div class="hero-btns">
           <a href="#services" class="btn-primary lab-work-link">View selected work <span aria-hidden="true">↓</span></a>
           <a href="#" onclick="alert('My updated resume is currently being finalized and will be available soon!'); return false;" class="btn-primary">
-            <i class="fas fa-download"></i> DOWNLOAD CV
+            <i class="fas fa-download"></i> Download CV
           </a>
           <a href="#contact" class="btn-outline">
-            <i class="fas fa-paper-plane"></i> HIRE ME
+            <i class="fas fa-paper-plane"></i> Hire me
           </a>
         </div>
         <div class="hero-socials">
@@ -2480,8 +2473,10 @@
 
   <!-- ═══════════ PROJECTS ═══════════ -->
   <section id="services">
-    <div class="section-title">My Works</div>
-    <div class="section-subtitle">Selected technical projects — built under pressure, driven by impact.</div>
+    <header class="section-heading">
+      <h2 class="section-title">My Works</h2>
+      <p class="section-subtitle">Selected technical projects — built under pressure, driven by impact.</p>
+    </header>
     <div class="projects-grid">
       <div class="project-card" style="cursor: pointer;"
         onclick="openProjectModal('pharmacare', 'PharmaCare Pro', 'An AI-powered healthcare platform utilizing Graph Neural Network simulations to predict complex drug-drug interactions, wrapped in a high-fidelity dashboard engineered during an intensive 36-hour development sprint.', 'Healthcare AI', document.getElementById('ps-01').innerHTML)">
@@ -2489,7 +2484,7 @@
         <div class="project-copy">
           <div class="proj-num">01</div>
           <span class="proj-tag pt-blue">Healthcare AI</span>
-          <div class="proj-title">PharmaCare Pro</div>
+          <h3 class="proj-title">PharmaCare Pro</h3>
           <p class="proj-desc">An AI-powered healthcare platform utilizing Graph Neural Network simulations to predict
             complex drug-drug interactions, wrapped in a high-fidelity dashboard engineered during an intensive 36-hour
             development sprint.</p>
@@ -2515,7 +2510,7 @@
         <div class="project-copy">
           <div class="proj-num">02</div>
           <span class="proj-tag pt-green">Medical Imaging</span>
-          <div class="proj-title">TB Screening System</div>
+          <h3 class="proj-title">TB Screening System</h3>
           <p class="proj-desc">An advanced medical imaging pipeline that automates tuberculosis screening. Integrates
             Grad-CAM activation mapping to visually highlight diagnostic regions of interest on chest X-rays for clinical
             validation.</p>
@@ -2540,7 +2535,7 @@
         <div class="project-copy">
           <div class="proj-num">03</div>
           <span class="proj-tag pt-blue">Computer Vision / AI</span>
-          <div class="proj-title">AI Motor Claim Estimator</div>
+          <h3 class="proj-title">AI Motor Claim Estimator</h3>
           <p class="proj-desc">An AI-powered computer vision platform utilizing YOLOv8 for automated vehicle damage
             detection, custom severity classification rules, a parts cost database, and dynamic ReportLab PDF claims
             report generation.</p>
@@ -2567,8 +2562,10 @@
 
   <!-- ═══════════ ABOUT ═══════════ -->
   <section id="about">
-    <div class="section-title">About Me</div>
-    <div class="section-subtitle">Passionate engineer. Problem solver. Club leader.</div>
+    <header class="section-heading">
+      <h2 class="section-title">About Me</h2>
+      <p class="section-subtitle">Passionate engineer. Problem solver. Club leader.</p>
+    </header>
     <div class="about-grid">
       <div>
         <p class="about-bio">I'm <strong style="color:var(--primary)">NAVEEN REDDY</strong> and I'm an AI & ML Engineer
@@ -2652,11 +2649,13 @@
 
   <!-- ═══════════ EDUCATION ═══════════ -->
   <section id="education">
-    <div class="section-title">My Education</div>
-    <div class="section-subtitle">Academic foundation and leadership achievements.</div>
+    <header class="section-heading">
+      <h2 class="section-title">My Education</h2>
+      <p class="section-subtitle">Academic foundation and leadership achievements.</p>
+    </header>
     <div class="edu-card">
       <div>
-        <div class="edu-degree">B.Tech — Computer Science (AI & ML)</div>
+        <h3 class="edu-degree">B.Tech — Computer Science (AI & ML)</h3>
         <div class="edu-inst">Narsimha Reddy Engineering College (NRCM), Hyderabad</div>
         <div class="edu-period">2024 – 2028</div>
         <div class="edu-ach">
@@ -2687,7 +2686,7 @@
 
     <div class="edu-card">
       <div>
-        <div class="edu-degree">Intermediate — MPC (Maths, Physics, Chemistry)</div>
+        <h3 class="edu-degree">Intermediate — MPC (Maths, Physics, Chemistry)</h3>
         <div class="edu-inst">Sri Chaitanya Junior Kalasala, DD Colony Branch, Bagh Amberpet</div>
         <div class="edu-period">2022 – 2024</div>
         <div class="edu-ach">
@@ -2708,12 +2707,13 @@
 
   <!-- ═══════════ SKILLS ═══════════ -->
   <section id="skills">
-    <div class="section-title">My Skills</div>
-    <p class="skills-intro">Here are the programming languages, frameworks, and tools I work with — building intelligent
-      systems and high-fidelity interfaces.</p>
+    <header class="section-heading">
+      <h2 class="section-title">My Skills</h2>
+      <p class="section-subtitle">Here are the programming languages, frameworks, and tools I work with — building intelligent systems and high-fidelity interfaces.</p>
+    </header>
     <div class="skills-categories">
       <div class="skill-cat-card k1">
-        <div class="skill-cat-name">Languages</div>
+        <h3 class="skill-cat-name">Languages</h3>
         <div class="skill-tags">
           <span class="skill-tag hi">Python</span>
           <span class="skill-tag hi">TypeScript</span>
@@ -2722,7 +2722,7 @@
         </div>
       </div>
       <div class="skill-cat-card k2">
-        <div class="skill-cat-name">Frameworks & UI</div>
+        <h3 class="skill-cat-name">Frameworks & UI</h3>
         <div class="skill-tags">
           <span class="skill-tag k2h">Next.js 14/15</span>
           <span class="skill-tag k2h">React 18</span>
@@ -2731,7 +2731,7 @@
         </div>
       </div>
       <div class="skill-cat-card k3">
-        <div class="skill-cat-name">AI & Data Science</div>
+        <h3 class="skill-cat-name">AI & Data Science</h3>
         <div class="skill-tags">
           <span class="skill-tag k3h">Machine Learning</span>
           <span class="skill-tag k3h">Deep Learning</span>
@@ -2747,7 +2747,7 @@
         </div>
       </div>
       <div class="skill-cat-card k4">
-        <div class="skill-cat-name">Tools & Automation</div>
+        <h3 class="skill-cat-name">Tools & Automation</h3>
         <div class="skill-tags">
           <span class="skill-tag k4h">Git / GitHub</span>
           <span class="skill-tag lo">n8n</span>
@@ -2755,7 +2755,7 @@
         </div>
       </div>
       <div class="skill-cat-card k5">
-        <div class="skill-cat-name">AI Tools &amp; Agents</div>
+        <h3 class="skill-cat-name">AI Tools &amp; Agents</h3>
         <div class="skill-tags">
           <span class="skill-tag k5h">Cursor AI / Copilot</span>
           <span class="skill-tag k5h">Hugging Face</span>
@@ -2807,8 +2807,10 @@
 
   <!-- ═══════════ CERTIFICATES ═══════════ -->
   <section id="certificates">
-    <div class="section-title">My Certificates</div>
-    <div class="section-subtitle">Verified credentials and hackathon accomplishments.</div>
+    <header class="section-heading">
+      <h2 class="section-title">My Certificates</h2>
+      <p class="section-subtitle">Verified credentials and hackathon accomplishments.</p>
+    </header>
 
     <div class="certs-grid">
       <div class="cert-card">
@@ -2816,7 +2818,7 @@
           <i class="fas fa-robot cert-icon" style="color: var(--primary);"></i>
         </div>
         <div class="cert-content">
-          <div class="cert-title">AI Fluency for Students</div>
+          <h3 class="cert-title">AI Fluency for Students</h3>
           <div class="cert-issuer">Anthropic Education</div>
           <div class="cert-meta">
             <span><i class="far fa-calendar-alt"></i> March 17, 2026</span>
@@ -2832,7 +2834,7 @@
           <i class="fas fa-trophy cert-icon" style="color: var(--secondary);"></i>
         </div>
         <div class="cert-content">
-          <div class="cert-title">CODESTORM 2K25 — Second Prize</div>
+          <h3 class="cert-title">CODESTORM 2K25 — Second Prize</h3>
           <div class="cert-issuer">Narsimha Reddy Engineering College (NRCM)</div>
           <div class="cert-meta">
             <span><i class="far fa-calendar-alt"></i> April 26, 2025</span>
@@ -2848,7 +2850,7 @@
           <i class="fas fa-medal cert-icon" style="color: var(--accent);"></i>
         </div>
         <div class="cert-content">
-          <div class="cert-title">NYXORA 2k26 — Top 20 &amp; Participation</div>
+          <h3 class="cert-title">NYXORA 2k26 — Top 20 &amp; Participation</h3>
           <div class="cert-issuer">Malla Reddy Eng. College &amp; Mgmt. Sciences (MREM)</div>
           <div class="cert-meta">
             <span><i class="far fa-calendar-alt"></i> March 26-27, 2026</span>
@@ -2864,7 +2866,7 @@
           <i class="fas fa-brain cert-icon" style="color: var(--warning);"></i>
         </div>
         <div class="cert-content">
-          <div class="cert-title">Avinya 2k25 — Top 15 &amp; Participation</div>
+          <h3 class="cert-title">Avinya 2k25 — Top 15 &amp; Participation</h3>
           <div class="cert-issuer">Anurag University (AI Department)</div>
           <div class="cert-meta">
             <span><i class="far fa-calendar-alt"></i> September 18-19, 2025</span>
@@ -2880,7 +2882,7 @@
           <i class="fas fa-laptop-code cert-icon" style="color: var(--primary);"></i>
         </div>
         <div class="cert-content">
-          <div class="cert-title">CODESTORM 2024 — Active Participation</div>
+          <h3 class="cert-title">CODESTORM 2024 — Active Participation</h3>
           <div class="cert-issuer">Narsimha Reddy Engineering College (NRCM)</div>
           <div class="cert-meta">
             <span><i class="far fa-calendar-alt"></i> October 26-27, 2024</span>
@@ -2896,7 +2898,7 @@
           <i class="fas fa-palette cert-icon" style="color: var(--secondary);"></i>
         </div>
         <div class="cert-content">
-          <div class="cert-title">UI/UX Workshop Certificate</div>
+          <h3 class="cert-title">UI/UX Workshop Certificate</h3>
           <div class="cert-issuer">Google Career Certificates</div>
           <div class="cert-meta">
             <span><i class="far fa-calendar-alt"></i> May 23, 2026</span>
@@ -2911,14 +2913,16 @@
 
   <!-- ═══════════ CURRENTLY WORKING ON ═══════════ -->
   <section id="teams">
-    <div class="section-title">Currently Working On</div>
-    <div class="section-subtitle">Active initiatives — building, organizing, and shipping.</div>
+    <header class="section-heading">
+      <h2 class="section-title">Currently Working On</h2>
+      <p class="section-subtitle">Active initiatives — building, organizing, and shipping.</p>
+    </header>
     <div class="activity-feed">
       <div class="activity-item">
         <div class="activity-pulse"><i class="fas fa-rocket"></i></div>
         <div class="activity-content">
           <div class="activity-status">▮ Active — Organizing</div>
-          <div class="activity-title">India's Summer SaaS AI Hackathon 2026</div>
+          <h3 class="activity-title">India's Summer SaaS AI Hackathon 2026</h3>
           <div class="activity-desc">Serving as a Core Team Member co-organizing one of India's largest SaaS AI events — hosted at <strong style="color:var(--text)">BITS Pilani Hyderabad Campus</strong> by Centle India. Managing logistics, participant pipelines, and technical sessions for hundreds of developers.</div>
           <span class="activity-tag"><i class="fas fa-map-marker-alt"></i> BITS Pilani · Hyderabad · 2026</span>
         </div>
@@ -2927,7 +2931,7 @@
         <div class="activity-pulse"><i class="fas fa-flask"></i></div>
         <div class="activity-content">
           <div class="activity-status">▮ Active — Building</div>
-          <div class="activity-title">Expanding PharmaCare Pro with Real Clinical Data</div>
+          <h3 class="activity-title">Expanding PharmaCare Pro with Real Clinical Data</h3>
           <div class="activity-desc">Iterating on the PharmaCare Pro GNN engine — integrating real-world drug-drug interaction datasets, improving model accuracy benchmarks, and extending the dashboard with patient risk stratification modules.</div>
           <span class="activity-tag"><i class="fas fa-dna"></i> Healthcare AI · GNNs · Next.js</span>
         </div>
@@ -2937,11 +2941,13 @@
 
   <!-- ═══════════ CONTACT ═══════════ -->
   <section id="contact">
-    <div class="section-title">Contact Me</div>
-    <div class="section-subtitle">If you've got a project in mind, why not get in touch! Let's work together.</div>
+    <header class="section-heading">
+      <h2 class="section-title">Contact Me</h2>
+      <p class="section-subtitle">If you've got a project in mind, why not get in touch! Let's work together.</p>
+    </header>
     <div class="contact-grid">
       <div>
-        <p style="font-size:16px;color:var(--text2);line-height:1.8;margin-bottom:28px;">Open to collaborations,
+        <p class="contact-intro">Open to collaborations,
           internships, and interesting problems — especially at the intersection of AI and healthcare.</p>
         <div class="contact-info">
           <div class="contact-info-item">
@@ -2968,16 +2974,16 @@
         </div>
       </div>
       <div class="form-card">
-        <div class="form-title">// MESSAGE ME</div>
+        <h3 class="form-title">Message me</h3>
         <div id="form-success-msg" style="display:none;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.3);border-radius:12px;padding:14px 18px;margin-bottom:18px;color:var(--accent);font-family:var(--font-mono);font-size:13px;">
           <i class="fas fa-check-circle" style="margin-right:8px;"></i>Message sent! I'll get back to you soon.
         </div>
         <div id="form-error-msg" style="display:none;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.25);border-radius:12px;padding:14px 18px;margin-bottom:18px;color:#ef4444;font-family:var(--font-mono);font-size:13px;">
           <i class="fas fa-exclamation-circle" style="margin-right:8px;"></i>Oops! Something went wrong. Please try again.
         </div>
-        <div class="fg"><label>Name</label><input type="text" id="f-name" placeholder="Your name" /></div>
-        <div class="fg"><label>Email</label><input type="email" id="f-email" placeholder="your@email.com" /></div>
-        <div class="fg"><label>Message</label><textarea id="f-msg"
+        <div class="fg"><label for="f-name">Name</label><input type="text" id="f-name" placeholder="Your name" /></div>
+        <div class="fg"><label for="f-email">Email</label><input type="email" id="f-email" placeholder="your@email.com" /></div>
+        <div class="fg"><label for="f-msg">Message</label><textarea id="f-msg"
             placeholder="Tell me about your project..."></textarea></div>
         <button class="form-btn" id="form-submit-btn" onclick="sendMsg()">SEND MESSAGE</button>
       </div>
@@ -2993,7 +2999,7 @@
         experiences.</p>
     </div>
     <div>
-      <div class="footer-heading">Quick Links</div>
+      <h2 class="footer-heading">Quick Links</h2>
       <ul class="footer-links">
         <li><a href="#home">Home</a></li>
         <li><a href="#about">About Me</a></li>
@@ -3002,7 +3008,7 @@
       </ul>
     </div>
     <div>
-      <div class="footer-heading">Connect</div>
+      <h2 class="footer-heading">Connect</h2>
       <div class="footer-socials">
         <a href="https://github.com/Sunrisers25" class="social-btn" target="_blank"><i class="fab fa-github"></i></a>
         <a href="https://linkedin.com/in/gujjula-naveen-reddy" class="social-btn" target="_blank"><i
@@ -3407,6 +3413,26 @@
         a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
       });
     });
+
+    /* ── Scroll reveals ── */
+    if ('IntersectionObserver' in window && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(({ isIntersecting, target }) => {
+          if (!isIntersecting) return;
+          target.classList.add('scroll-reveal');
+          observer.unobserve(target);
+        });
+      }, { rootMargin: '0px 0px -5% 0px' });
+
+      document.querySelectorAll([
+        '.section-heading', '.project-card', '.about-grid > div:first-child', '.stat-box',
+        '.about-interests-wrap', '.edu-card', '.skill-cat-card', '.skills-icons',
+        '.cert-card', '.activity-item', '.contact-grid > div', 'footer'
+      ].join(', ')).forEach(element => {
+        const { top, bottom } = element.getBoundingClientRect();
+        if (top >= window.innerHeight || bottom <= 0) revealObserver.observe(element);
+      });
+    }
 
     /* ── Mobile nav ── */
     function toggleNav() {
