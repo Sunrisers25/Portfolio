@@ -37,6 +37,20 @@ const stage = (name: string, detail: string) => ({ name, detail });
 
 export const projects: Project[] = [
   {
+    id: 'remote-care', name: 'Remote Care', domain: 'Healthcare AI · Utkarsh 2026', featured: false, status: 'Public repository',
+    description: 'Remote patient monitoring and healthcare assistance platform built for the Utkarsh 2026 Swarnandhra Hackathon.',
+    categories: ['AI & ML', 'Healthcare', 'Full Stack'],
+    stack: ['Python', 'React', 'TypeScript'],
+    github: repo('Remote-Care-Swarnandhra-Hackathon'),
+    problem: 'Patients in remote areas need continuous health monitoring and timely guidance without frequent hospital visits.',
+    solution: 'Provide a remote care interface for tracking patient vitals, alerts, and clinical follow-up.',
+    flow: [stage('Vitals intake', 'Collect patient health readings remotely.'), stage('Risk screening', 'Flag abnormal trends for review.'), stage('Care coordination', 'Surface alerts and follow-up actions.')],
+    features: ['Remote patient monitoring', 'Health status tracking', 'Hackathon prototype repository'],
+    decisions: 'Built as a focused hackathon prototype for Utkarsh 2026.',
+    limitations: 'Hackathon prototype; not intended for clinical diagnosis.',
+    next: 'Add live sensor integrations and clinician review workflows.'
+  },
+  {
     id: 'rivicq', name: 'RIVICQ', domain: 'Cybersecurity and AI', featured: true, status: 'Public repository',
     description: 'A governance platform designed to give security teams a central inventory of cryptographic assets and track compliance and remediation work.',
     categories: ['Cybersecurity', 'Automation'], stack: [], github: repo('hwa26-awhd'),
