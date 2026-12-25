@@ -173,10 +173,10 @@ function photoGallery(photos, showEventFilter = false) {
     .sort((a, b) => b.year - a.year);
   const photoGrid = items => `<div class="gallery-grid">${items.map(photo => `<figure data-gallery="${attr(photo.category)}" data-gallery-event="${attr(photo.achievementId)}"><a href="${attr(photo.src)}" data-preview="photo" data-title="${attr(photo.caption)}"><img src="${attr(photo.src)}" alt="${attr(photo.alt)}" width="${photo.width}" height="${photo.height}" loading="lazy"></a><figcaption>${escape(photo.caption)}</figcaption></figure>`).join('')}</div>`;
   const groups = showEventFilter
-    ? events.map(event => `<section class="gallery-event" data-gallery-group aria-labelledby="photos-${attr(event.id)}">
+    ? `<div class="gallery-events">${events.map(event => `<section class="gallery-event" data-gallery-group aria-labelledby="photos-${attr(event.id)}">
         <h2 id="photos-${attr(event.id)}">${escape(event.name)}</h2>
         ${photoGrid(photos.filter(photo => photo.achievementId === event.id))}
-      </section>`).join('')
+      </section>`).join('')}</div>`
     : photoGrid(photos);
   return `<div data-photo-gallery>
     <div class="filter-tags">
