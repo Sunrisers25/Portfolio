@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en" data-design="editorial">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Three portfolio designs for Gujjula Naveen Reddy, AI and ML engineering student and full-stack developer.">
+  <title>Naveen Reddy · Portfolio Designs</title>
+  <script>
+    const design = new URLSearchParams(location.search).get('design');
+    if (['editorial', 'lab', 'gallery'].includes(design)) {
+      document.documentElement.dataset.design = design;
+    }
+  </script>
+  <link rel="stylesheet" href="portfolio-designs.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <aside class="design-bar" aria-label="Portfolio preview controls">
+    <div class="frame design-inner">
+      <span class="preview-label">Portfolio concepts</span>
+      <nav class="design-selector" aria-label="Choose a design">
+        <a href="?design=editorial" data-preview="editorial" aria-current="page">Editorial</a>
+        <a href="?design=lab" data-preview="lab">Engineering Lab</a>
+        <a href="?design=gallery" data-preview="gallery">Project Gallery</a>
+      </nav>
+      <a class="original" href="index.html">Current site <span aria-hidden="true">↗</span></a>
+    </div>
+  </aside>
+
+  <header class="frame site-header">
+    <a class="wordmark" href="#main"><span aria-hidden="true" class="monogram">NR</span> <span>Naveen Reddy</span></a>
+    <nav aria-label="Portfolio">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#credentials">Credentials</a>
+      <a class="header-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="frame hero" aria-labelledby="intro">
+      <div class="hero-copy">
+        <p class="eyebrow hero-kicker">AI &amp; ML engineering <span></span> Hyderabad, India</p>
+        <h1 id="intro">Naveen <em>Reddy</em></h1>
+        <p class="hero-role">AI &amp; ML student and full-stack developer</p>
+        <p class="hero-summary">I build machine learning projects for healthcare and computer vision, and develop the interfaces people use to explore their results.</p>
+        <div class="hero-actions">
+          <a class="button" href="#work">View selected work <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="https://github.com/Sunrisers25">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure class="portrait">
+        <div class="portrait-image"><img src="profile.jpg" alt="Portrait of Naveen Reddy" width="1024" height="1024" fetchpriority="high"></div>
+        <figcaption><span>Gujjula Naveen Reddy</span><span>NRCM · Class of 2028</span></figcaption>
+      </figure>
+      <a class="hero-feature" href="#pharmacare">
+        <div class="feature-image"><img src="pharmacare.png" alt="PharmaCare Pro dashboard" width="1024" height="1024"></div>
+        <div class="feature-caption"><span><span class="eyebrow">Featured project</span><strong>PharmaCare Pro</strong></span><span class="feature-arrow" aria-hidden="true">↘</span></div>
+      </a>
+    </section>
+
+    <section class="frame work" id="work" aria-labelledby="work-title">
+      <header class="section-heading">
+        <h2 id="work-title">Selected work</h2>
+        <p>Healthcare AI, medical imaging, and computer vision.</p>
+      </header>
+      <div class="project-list">
+        <article class="project" id="pharmacare">
+          <div class="project-image"><img src="pharmacare.png" alt="PharmaCare Pro drug interaction interface" width="1024" height="1024" loading="lazy"></div>
+          <div class="project-copy">
+            <p class="eyebrow">Healthcare AI</p>
+            <h3>PharmaCare Pro</h3>
+            <p>A drug interaction dashboard that uses graph neural network simulations to predict interactions between medications. Built during a 36-hour sprint.</p>
+            <ul class="stack" aria-label="Technology"><li>Next.js</li><li>React</li><li>Tailwind CSS</li><li>GNNs</li></ul>
+            <div class="project-links">
+              <a class="text-link" href="https://drug-interaction-checker-pearl.vercel.app/">Live demo <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="https://github.com/Sunrisers25/Drug-Interaction-Checker">Source code <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="project" id="tb-screening">
+          <div class="project-image"><img src="tbscreen.png" alt="Tuberculosis screening project interface" width="1024" height="1024" loading="lazy"></div>
+          <div class="project-copy">
+            <p class="eyebrow">Medical imaging</p>
+            <h3>TB Screening System</h3>
+            <p>A chest X-ray screening pipeline that uses Grad-CAM heatmaps to show which areas of an image influenced the model’s prediction.</p>
+            <ul class="stack" aria-label="Technology"><li>Python</li><li>DenseNet121</li><li>Grad-CAM</li></ul>
+            <div class="project-links"><a class="text-link" href="https://github.com/Sunrisers25/tb_screening_system">Source code <span aria-hidden="true">↗</span></a></div>
+          </div>
+        </article>
+        <article class="project" id="motor-claim">
+          <div class="project-image"><img src="estimator.png" alt="Motor claim estimator interface showing vehicle damage analysis" width="1024" height="1024" loading="lazy"></div>
+          <div class="project-copy">
+            <p class="eyebrow">Computer vision</p>
+            <h3>AI Motor Claim Estimator</h3>
+            <p>A vehicle damage detection tool that combines YOLOv8, severity rules, and parts pricing to generate a PDF claims report.</p>
+            <ul class="stack" aria-label="Technology"><li>Python</li><li>YOLOv8</li><li>OpenCV</li><li>Streamlit</li><li>SQLite</li><li>ReportLab</li></ul>
+            <div class="project-links"><a class="text-link" href="https://github.com/Sunrisers25/Motor-Claim-Estimator">Source code <span aria-hidden="true">↗</span></a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="frame about" id="about" aria-labelledby="about-title">
+      <header class="section-heading"><h2 id="about-title">About me</h2></header>
+      <div class="about-grid">
+        <div>
+          <p class="about-lead">I study computer science with a specialization in AI and ML at Narsimha Reddy Engineering College in Hyderabad.</p>
+          <p>As president of CodePulse Club, I mentor peers and help organize technical events, including CODESTORM, which drew more than 300 participants. I also served on the core organizing team for India’s Summer SaaS AI Hackathon 2026 at BITS Pilani Hyderabad.</p>
+          <dl class="education">
+            <div><dt>B.Tech in Computer Science, AI &amp; ML</dt><dd>Narsimha Reddy Engineering College · 2024–2028</dd></div>
+            <div><dt>Intermediate, Maths, Physics &amp; Chemistry</dt><dd>Sri Chaitanya Junior Kalasala · 2022–2024</dd></div>
+          </dl>
+        </div>
+        <div class="skills">
+          <h3>Technical skills</h3>
+          <dl>
+            <div><dt>Languages</dt><dd>Python, TypeScript, JavaScript, C++</dd></div>
+            <div><dt>Web</dt><dd>React, Next.js, Tailwind CSS, Framer Motion</dd></div>
+            <div><dt>Machine learning</dt><dd>PyTorch, TensorFlow, scikit-learn, OpenCV, Pandas, NumPy</dd></div>
+            <div><dt>Tools</dt><dd>Git, GitHub, n8n, Hugging Face</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="frame credentials" id="credentials" aria-labelledby="credential-title">
+      <header class="section-heading"><h2 id="credential-title">Credentials</h2><p>Certificates and hackathon results.</p></header>
+      <ul class="certificate-list">
+        <li><a href="Certificate%20for%20AI%20Fluency%20For%20Students%20(%20Anthropic%20).pdf"><strong>AI Fluency for Students</strong><span>Anthropic Education · 2026</span><span>PDF ↗</span></a></li>
+        <li><a href="CODESTROM-2K25%20(8hrs)%20Second%20Prize.pdf"><strong>CODESTORM 2K25 · Second prize</strong><span>NRCM · 2025</span><span>PDF ↗</span></a></li>
+        <li><a href="GUJJULA%20NAVEEN%20REDDY_Certificate_Participation_UID-416%20Top%2020.pdf"><strong>NYXORA 2K26 · Top 20</strong><span>MREM · 2026</span><span>PDF ↗</span></a></li>
+        <li><a href="G.%20Naveen%20Reddy_Avinya2k25%20Top%2015.pdf"><strong>Avinya 2K25 · Top 15 of 173 teams</strong><span>Anurag University · 2025</span><span>PDF ↗</span></a></li>
+        <li><a href="CODESTORM-2024%20(36hrs).pdf"><strong>CODESTORM 2024 · Participation</strong><span>NRCM · 2024</span><span>PDF ↗</span></a></li>
+        <li><a href="Gujjula%20Naveen%20Reddy%20UI-UX.pdf"><strong>UI/UX Workshop</strong><span>Google Career Certificates · 2026</span><span>PDF ↗</span></a></li>
+      </ul>
+    </section>
+
+    <footer class="frame contact" id="contact">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h2>Let’s work together.</h2>
+        <p>Open to internships and collaborations in AI and software engineering.</p>
+      </div>
+      <div class="contact-links">
+        <a class="button" href="mailto:naveenreddy.gujjula3157@gmail.com">Email me <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="https://linkedin.com/in/gujjula-naveen-reddy">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="https://github.com/Sunrisers25">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </footer>
+  </main>
+  <script>
+    document.querySelector('[data-preview][aria-current]').removeAttribute('aria-current');
+    document.querySelector('[data-preview="' + document.documentElement.dataset.design + '"]').setAttribute('aria-current', 'page');
+  </script>
+</body>
+</html>
