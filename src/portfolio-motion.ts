@@ -25,8 +25,9 @@ motion.add('(prefers-reduced-motion: no-preference)', context => {
   const { signal } = events;
   document.addEventListener('click', event => {
     if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href^="#"]') : null;
+    const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null;
     if (!link || link.target || link.hasAttribute('download') || link.hash.length < 2) return;
+    if (link.origin !== location.origin || link.pathname !== location.pathname || link.search !== location.search) return;
     const target = document.getElementById(link.hash.slice(1));
     if (!target) return;
 
@@ -40,20 +41,20 @@ motion.add('(prefers-reduced-motion: no-preference)', context => {
     });
   }, { signal });
 
-  const modal = document.getElementById('project-modal');
-  const modalObserver = new MutationObserver(() => {
-    if (modal?.classList.contains('show')) lenis.stop();
+  const dialogs = document.querySelectorAll('dialog');
+  const dialogObserver = new MutationObserver(() => {
+    if (document.querySelector('dialog[open]')) lenis.stop();
     else lenis.start();
   });
-  if (modal) {
-    modalObserver.observe(modal, { attributes: true, attributeFilter: ['class'] });
-    if (modal.classList.contains('show')) lenis.stop();
-  }
+  dialogs.forEach(dialog => dialogObserver.observe(dialog, { attributes: true, attributeFilter: ['open'] }));
+  window.addEventListener('portfolio:layout', () => ScrollTrigger.refresh(), { signal });
+  document.addEventListener('toggle', event => {
+    if (event.target instanceof HTMLDetailsElement) ScrollTrigger.refresh();
+  }, { signal, capture: true });
 
   const targets = gsap.utils.toArray<HTMLElement>([
     '.section-heading', '.project-card', '.about-grid > div:first-child', '.stat-box',
-    '.about-interests-wrap', '.edu-card', '.skill-cat-card', '.skills-icons',
-    '.cert-card', '.activity-item', '.contact-grid > div', 'footer'
+    '.timeline-row', '.timeline-event', '.skill-cat-card', '.certificate-card', '.award-card', '.contact-grid > div', 'footer'
   ].join(', '));
 
   // Leave the current viewport readable during initial loads and deep links.
@@ -62,7 +63,7 @@ motion.add('(prefers-reduced-motion: no-preference)', context => {
     once: true,
     batchMax: 5,
     onEnter: items => context.add(() => {
-      const visible = items.filter(item => item.getBoundingClientRect().bottom > 0);
+      const visible = items.filter(item => item.getBoundingClientRect().height > 0 && item.getBoundingClientRect().bottom > 0);
       if (!visible.length) return;
       gsap.fromTo(visible, { opacity: 0.45, y: 20, scale: 0.992 }, {
         opacity: 1, y: 0, scale: 1, duration: 0.62, stagger: 0.07, ease: 'power3.out',
@@ -106,7 +107,7 @@ motion.add('(prefers-reduced-motion: no-preference)', context => {
 
   return () => {
     events.abort();
-    modalObserver.disconnect();
+    dialogObserver.disconnect();
     disposeScene?.();
     gsap.ticker.remove(advanceScroll);
     lenis.destroy();
@@ -116,7 +117,7 @@ motion.add('(prefers-reduced-motion: no-preference)', context => {
 motion.add('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)', () => {
   const events = new AbortController();
   const { signal } = events;
-  const cards = gsap.utils.toArray<HTMLElement>('.project-card, .skill-cat-card, .edu-card, .activity-item');
+  const cards = gsap.utils.toArray<HTMLElement>('.project-card, .skill-cat-card, .award-card');
 
   for (const card of cards) {
     card.classList.add('motion-tilt');

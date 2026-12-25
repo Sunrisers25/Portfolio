@@ -2,18 +2,26 @@
   "name": "naveen-reddy-portfolio",
   "private": true,
   "type": "module",
+  "engines": { "node": "24.x" },
   "scripts": {
     "build": "node build.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint --deny-warnings src api server tests build.mjs preview.mjs site.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "preview": "node preview.mjs"
   },
   "dependencies": {
     "gsap": "^3.15.1",
+    "highlight.js": "^11.13.0",
     "lenis": "^1.3.32",
+    "marked": "^18.4.4",
+    "pdfkit": "^0.21.0",
     "three": "^0.188.0"
   },
   "devDependencies": {
     "@types/three": "^0.188.0",
     "esbuild": "^0.28.2",
+    "oxlint": "^1.99.0",
     "typescript": "^7.1.2"
   }
 }
