@@ -178,6 +178,14 @@ select { width: auto; }
 .timeline-event summary small { color: var(--muted); }
 .timeline-event > p { padding: 0 26px 16px; }
 .award-grid, .certificate-grid, .dashboard-grid, .recruiter-projects { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 15px; }
+.award-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 15px; }
+.award-toolbar .filter-tags { margin-bottom: 0; }
+.gallery-link { gap: 8px; }
+.gallery-empty { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: start; gap: 12px; max-width: 560px; }
+.gallery-empty > * + * { margin-top: 0; }
+.gallery-empty > i { color: var(--accent); padding-top: 4px; }
+.gallery-empty h2 { font-size: 1.25rem; }
+.gallery-empty p { margin-block: 7px; }
 .award-card { display: grid; grid-template-columns: 35px 1fr; gap: 12px; padding: 20px; }
 .award-card > i { color: #c7a966; padding-top: 4px; }
 :root[data-theme="light"] .award-card > i { color: #76520d; }

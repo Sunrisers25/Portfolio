@@ -8,7 +8,7 @@ import { allowMessage, contactReady, deliverMessage, validateMessage } from '../
 import { fetchDashboard, summarizeRepositories } from '../server/github.js';
 import { localAnswer } from '../src/assistant.ts';
 import { assistantReady, routeQuestion } from '../server/assistant.js';
-import { articlePage, blogPage, homePage, projectPage, projectsPage, recruiterPage } from '../site.mjs';
+import { achievementGalleryPage, articlePage, blogPage, homePage, projectPage, projectsPage, recruiterPage } from '../site.mjs';
 
 test('search supports normalized text, all tokens, and optional fuzzy matching', () => {
   assert.equal(normalize('Résumé / C++'), 'resume c++');
@@ -46,6 +46,21 @@ test('home and recruiter use approved content and there are no unconfigured call
   assert.ok(home.includes(profile.resume) && recruiter.includes(profile.resume));
   if (!gallery.length) assert.doesNotMatch(home, /id="gallery"/);
   if (!testimonials.length) assert.doesNotMatch(home, /<h2>Recommendations/);
+});
+
+test('achievement gallery is discoverable and supports multiple photos for one event', () => {
+  assert.match(homePage(), /href="\/achievements\/gallery"[^>]*>.*Achievement Gallery/);
+  const empty = achievementGalleryPage([]);
+  assert.match(empty, /No event photos yet/);
+  assert.match(empty, /href="\/#certificates"/);
+  assert.doesNotMatch(empty, /data-gallery-event=/);
+  const event = achievements[0];
+  const first = { src: '/media/example-team.webp', alt: 'Team at the event', category: 'Hackathons', caption: 'Team photo', width: 640, height: 480, achievementId: event.id };
+  const populated = achievementGalleryPage([first, { ...first, src: '/media/example-stage.webp', caption: 'Awards stage' }]);
+  assert.match(populated, /data-photo-event/);
+  assert.equal((populated.match(new RegExp(`data-gallery-event="${event.id}"`, 'g')) || []).length, 2);
+  assert.match(populated, /alt="Team at the event"/);
+  assert.doesNotMatch(populated, /No event photos yet/);
 });
 
 test('blog renders empty and approved article states safely', async () => {

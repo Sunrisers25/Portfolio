@@ -2,7 +2,7 @@ import { Marked } from 'marked';
 import hljs from 'highlight.js/lib/common';
 import {
   profile, projects, categories, education, experience, achievements, certificates,
-  certificateUrl, startup, skills, impact, interests, gallery, testimonials, building
+  certificateUrl, startup, skills, impact, interests, gallery, achievementPhotos, testimonials, building
 } from './src/data.ts';
 
 const escape = value => String(value ?? '').replace(/[&<>"']/g, character => ({
@@ -27,7 +27,7 @@ function navigation(route) {
   return `<a class="skip-link" href="#main">Skip to content</a><div class="page-progress" aria-hidden="true"></div>
   <header class="site-header" id="navbar"><div class="nav-inner">
     <a class="brand" href="/" aria-label="${attr(profile.name)} home"><span aria-hidden="true">NR<span>.</span></span><b>${escape(profile.shortName)}</b></a>
-    <nav id="nav-links" aria-label="Primary navigation">${items.map(([url, label]) => `<a href="${url}"${(route.startsWith('/blog') && label === 'Blog') || (route.startsWith('/projects') && label === 'Projects') ? ' aria-current="page"' : ''}>${label}</a>`).join('')}<a class="nav-mobile-resume" href="${profile.resume}" download>Download Résumé</a></nav>
+    <nav id="nav-links" aria-label="Primary navigation">${items.map(([url, label]) => `<a href="${url}"${(route.startsWith('/blog') && label === 'Blog') || (route.startsWith('/projects') && label === 'Projects') || (route.startsWith('/achievements/') && label === 'Achievements') ? ' aria-current="page"' : ''}>${label}</a>`).join('')}<a class="nav-mobile-resume" href="${profile.resume}" download>Download Résumé</a></nav>
     <div class="nav-actions">
       ${link('/recruiter', 'Recruiter View', 'nav-recruiter')}
       <a href="${profile.resume}" class="icon-button nav-resume" download aria-label="Download résumé" title="Download résumé"><i class="fa-solid fa-download" aria-hidden="true"></i></a>
@@ -132,12 +132,15 @@ export function projectsPage() {
 
 function awards() {
   return `<section id="achievements" class="frame section">${heading('Hall of Achievements', 'Hackathon results and participation supported by available records.')}
-    <div class="filter-tags"><label for="award-year">Year</label><select id="award-year"><option value="">All years</option>${[...new Set(achievements.map(item => item.year))].sort((a,b) => b-a).map(year => `<option>${year}</option>`).join('')}</select></div>
+    <div class="award-toolbar">
+      <div class="filter-tags"><label for="award-year">Year</label><select id="award-year"><option value="">All years</option>${[...new Set(achievements.map(item => item.year))].sort((a,b) => b-a).map(year => `<option>${year}</option>`).join('')}</select></div>
+      <a class="button secondary gallery-link" href="/achievements/gallery"><i class="fa-regular fa-images" aria-hidden="true"></i> Achievement Gallery</a>
+    </div>
     <div class="award-grid">${achievements.map(item => {
       const cert = certificates.find(certificate => certificate.id === item.certificate);
       return `<article class="award-card" data-award-year="${item.year}"><i class="fa-solid fa-trophy" aria-hidden="true"></i>
         <div><p class="technical">${item.year} · ${escape(cert?.issuer)}</p><h3>${escape(item.name)}</h3><p><strong>${escape(item.result)}</strong>${item.team ? ` · ${escape(item.team)}` : ''}</p>
-        <div class="inline-links">${cert ? `<a href="${certificateUrl(cert)}" data-preview="pdf" data-title="${attr(cert.name)}" class="text-link">Preview certificate</a>` : ''}${item.project ? link(slug(item.project), 'Project ↗', 'text-link') : ''}${item.announcement ? external(item.announcement, 'Announcement ↗') : ''}${item.verification ? external(item.verification, 'Verification ↗') : ''}${item.photo ? `<a href="${attr(item.photo)}" data-preview="photo" data-title="${attr(item.name)}" class="text-link">Event photo</a>` : ''}</div></div></article>`;
+        <div class="inline-links">${cert ? `<a href="${certificateUrl(cert)}" data-preview="pdf" data-title="${attr(cert.name)}" class="text-link">Preview certificate</a>` : ''}${item.project ? link(slug(item.project), 'Project ↗', 'text-link') : ''}${item.announcement ? external(item.announcement, 'Announcement ↗') : ''}${item.verification ? external(item.verification, 'Verification ↗') : ''}${achievementPhotos.some(photo => photo.achievementId === item.id) ? link('/achievements/gallery?event=' + encodeURIComponent(item.id), 'Event photos →', 'text-link') : ''}</div></div></article>`;
     }).join('')}</div></section>`;
 }
 
@@ -163,11 +166,33 @@ function skillExplorer() {
   </section>`;
 }
 
+function photoGallery(photos, showEventFilter = false) {
+  const categories = [...new Set(photos.map(photo => photo.category))];
+  const events = achievements.filter(item => photos.some(photo => photo.achievementId === item.id));
+  return `<div data-photo-gallery>
+    <div class="filter-tags">
+      ${showEventFilter && events.length ? `<label>Event <select data-photo-event><option value="">All events</option>${events.map(event => `<option value="${attr(event.id)}">${escape(event.name)}</option>`).join('')}</select></label>` : ''}
+      ${categories.length > 1 ? `<label>Category <select data-photo-category><option value="">All categories</option>${categories.map(category => `<option>${escape(category)}</option>`).join('')}</select></label>` : ''}
+    </div>
+    <div class="gallery-grid">${photos.map(photo => `<figure data-gallery="${attr(photo.category)}" data-gallery-event="${attr(photo.achievementId)}"><a href="${attr(photo.src)}" data-preview="photo" data-title="${attr(photo.caption)}"><img src="${attr(photo.src)}" alt="${attr(photo.alt)}" width="${photo.width}" height="${photo.height}" loading="lazy"></a><figcaption>${escape(photo.caption)}</figcaption></figure>`).join('')}</div>
+    <p data-photo-empty role="status" hidden>No photos match those filters.</p>
+  </div>`;
+}
+
+export function achievementGalleryPage(photos = achievementPhotos) {
+  return renderPage({ route: '/achievements/gallery', title: `Achievement Gallery | ${profile.shortName}`,
+    description: 'Event photographs from hackathons, award ceremonies, and other portfolio achievements.',
+    noindex: !photos.length,
+    content: `<section class="frame detail-page">
+      <header class="subhero">${link('/#achievements', '← Hall of Achievements', 'text-link')}<h1>Achievement Gallery</h1><p class="lead">Event photos from hackathons and award ceremonies.</p></header>
+      ${photos.length ? photoGallery(photos, true) : `<div class="panel gallery-empty"><i class="fa-regular fa-images" aria-hidden="true"></i><div><h2>No event photos yet</h2><p>In the meantime, you can view the original certificates for these achievements.</p>${link('/#certificates', 'View certificates →', 'text-link')}</div></div>`}
+    </section>`
+  });
+}
+
 function gallerySection() {
   if (!gallery.length) return '';
-  return `<section id="gallery" class="frame section">${heading('Beyond the Code')}
-    <div class="filter-tags"><label for="gallery-category">Category</label><select id="gallery-category"><option value="">All photographs</option>${[...new Set(gallery.map(photo => photo.category))].map(category => `<option>${escape(category)}</option>`).join('')}</select></div>
-    <div class="gallery-grid">${gallery.map(photo => `<figure data-gallery="${attr(photo.category)}"><a href="${attr(photo.src)}" data-preview="photo" data-title="${attr(photo.caption)}"><img src="${attr(photo.src)}" alt="${attr(photo.alt)}" width="${photo.width}" height="${photo.height}" loading="lazy"></a><figcaption>${escape(photo.caption)}</figcaption></figure>`).join('')}</div></section>`;
+  return `<section id="gallery" class="frame section">${heading('Beyond the Code')}${photoGallery(gallery)}</section>`;
 }
 
 function testimonialsSection() {

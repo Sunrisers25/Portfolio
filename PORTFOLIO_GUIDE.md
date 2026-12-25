@@ -8,7 +8,9 @@ For a project image, place an optimized copy in `public/media/` and set the publ
 
 ## Achievements and certificates
 
-Add a certificate record with a stable ID, issuer, date, category, and original PDF filename. Place the PDF at the repository root and its optimized thumbnail at `public/media/cert-ID.webp`. Link an award to the certificate ID. Use optional fields for the team, project, event photo, announcement, or verification URL when approved. Resolve conflicting claims in the content review before changing public copy.
+Add a certificate record with a stable ID, issuer, date, category, and original PDF filename. Place the PDF at the repository root and its optimized thumbnail at `public/media/cert-ID.webp`. Give each award a stable ID and link it to the certificate ID. Use optional fields for the team, project, announcement, or verification URL when approved. Resolve conflicting claims in the content review before changing public copy.
+
+Add authentic event photographs to `public/media/`, then add a record to `gallery` in `src/data.ts` with its URL, dimensions, alt text, caption, category, and matching `achievementId` such as `avinya-2025`. The Achievement Gallery and the award’s Event photos link will pick up those records. Add more than one record with the same ID to show multiple photos from one event.
 
 ## Experience, statistics, photographs, recommendations
 

@@ -5,8 +5,8 @@ import { finished } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 import PDFDocument from 'pdfkit';
-import { articlePage, blogPage, homePage, projectPage, projectsPage, recruiterPage, renderPage } from './site.mjs';
-import { achievements, education, experience, profile, projects } from './src/data.ts';
+import { achievementGalleryPage, articlePage, blogPage, homePage, projectPage, projectsPage, recruiterPage, renderPage } from './site.mjs';
+import { achievementPhotos, achievements, education, experience, profile, projects } from './src/data.ts';
 
 const root = await realpath(dirname(fileURLToPath(import.meta.url)));
 const output = join(root, 'dist');
@@ -50,6 +50,7 @@ posts.sort((a,b) => b.date.localeCompare(a.date));
 
 const routes = new Map([
   ['/', homePage()], ['/projects', projectsPage()], ['/recruiter', recruiterPage()], ['/blog', blogPage(posts)],
+  ['/achievements/gallery', achievementGalleryPage()],
   ...projects.map(project => ['/projects/' + project.id, projectPage(project)]),
   ...posts.map(post => ['/blog/' + post.slug, articlePage(post, posts)])
 ]);
@@ -63,7 +64,8 @@ await writeFile(join(output, '404.html'), renderPage({
   content: '<section class="frame detail-page"><header class="subhero"><p class="technical">404</p><h1>Page not found</h1><p>This page may have moved.</p><a href="/" class="button primary">Return to portfolio</a></header></section>'
 }));
 await writeFile(join(output, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
-  [...routes.keys()].map(route => `<url><loc>${profile.origin}${route}</loc></url>`).join('') + '</urlset>');
+  [...routes.keys()].filter(route => route !== '/achievements/gallery' || achievementPhotos.length)
+    .map(route => `<url><loc>${profile.origin}${route}</loc></url>`).join('') + '</urlset>');
 await writeFile(join(output, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ${profile.origin}/sitemap.xml\n`);
 
 const resumeFile = join(output, profile.resume.slice(1));

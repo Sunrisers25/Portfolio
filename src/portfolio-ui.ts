@@ -110,7 +110,7 @@ categoryButtons.forEach(button => button.addEventListener('click', () => {
 }));
 projectSearch?.addEventListener('input', filterProjects);
 
-for (const [id, dataKey] of [['award-year', 'award-year'], ['certificate-category', 'certificate-category'], ['gallery-category', 'gallery']]) {
+for (const [id, dataKey] of [['award-year', 'award-year'], ['certificate-category', 'certificate-category']]) {
   const select = query<HTMLSelectElement>('#' + id);
   select?.addEventListener('change', () => {
     all(`[data-${dataKey}]`).forEach(card => {
@@ -119,6 +119,30 @@ for (const [id, dataKey] of [['award-year', 'award-year'], ['certificate-categor
     window.dispatchEvent(new Event('portfolio:layout'));
   });
 }
+
+all('[data-photo-gallery]').forEach(gallery => {
+  const eventFilter = gallery.querySelector<HTMLSelectElement>('[data-photo-event]');
+  const categoryFilter = gallery.querySelector<HTMLSelectElement>('[data-photo-category]');
+  const photos = [...gallery.querySelectorAll<HTMLElement>('[data-gallery]')];
+  const empty = gallery.querySelector<HTMLElement>('[data-photo-empty]');
+  const requestedEvent = new URLSearchParams(location.search).get('event');
+  if (eventFilter && [...eventFilter.options].some(option => option.value === requestedEvent)) {
+    eventFilter.value = requestedEvent || '';
+  }
+  const filterPhotos = () => {
+    for (const photo of photos) {
+      photo.hidden = Boolean(
+        (eventFilter?.value && photo.dataset.galleryEvent !== eventFilter.value) ||
+        (categoryFilter?.value && photo.dataset.gallery !== categoryFilter.value)
+      );
+    }
+    if (empty) empty.hidden = photos.some(photo => !photo.hidden);
+    window.dispatchEvent(new Event('portfolio:layout'));
+  };
+  eventFilter?.addEventListener('change', filterPhotos);
+  categoryFilter?.addEventListener('change', filterPhotos);
+  filterPhotos();
+});
 
 const blogFilter = query<HTMLSelectElement>('#blog-category');
 const blogSearch = query<HTMLInputElement>('#blog-search');
@@ -180,6 +204,10 @@ all<HTMLDialogElement>('dialog').forEach(dialog => {
 const assetViewer = query<HTMLDialogElement>('#asset-viewer');
 const assetContent = query('#asset-content');
 let currentPhoto: HTMLAnchorElement | undefined;
+function galleryLinks(link: HTMLAnchorElement) {
+  const scope = link.closest('[data-photo-gallery]') || document;
+  return [...scope.querySelectorAll<HTMLAnchorElement>('a[data-preview="photo"]')].filter(item => !item.closest('[hidden]'));
+}
 function openAsset(link: HTMLAnchorElement) {
   if (!assetViewer || !assetContent) return;
   const title = link.dataset.title || 'Preview';
@@ -189,12 +217,14 @@ function openAsset(link: HTMLAnchorElement) {
   currentPhoto = photo ? link : undefined;
   const content = photo ? node('img') : node('iframe');
   content.src = link.href;
-  if (content instanceof HTMLImageElement) content.alt = title;
+  if (content instanceof HTMLImageElement) content.alt = link.querySelector('img')?.alt || title;
   else content.title = title;
   assetContent.replaceChildren(content, anchor(photo ? 'Open image ↗' : 'Open PDF ↗', link.href));
-  if (photo) {
+  if (photo && galleryLinks(link).length > 1) {
     const previous = node('button', '← Previous', 'button secondary');
     const next = node('button', 'Next →', 'button secondary');
+    previous.dataset.photoStep = 'previous';
+    next.dataset.photoStep = 'next';
     previous.addEventListener('click', () => stepPhoto(-1));
     next.addEventListener('click', () => stepPhoto(1));
     const controls = node('div', '', 'inline-links');
@@ -205,10 +235,12 @@ function openAsset(link: HTMLAnchorElement) {
 }
 function stepPhoto(direction: number) {
   if (!currentPhoto) return;
-  const files = all<HTMLAnchorElement>('a[data-preview="photo"]').filter(link => !link.closest('[hidden]'));
+  const files = galleryLinks(currentPhoto);
   if (files.length < 2) return;
   const index = files.indexOf(currentPhoto);
+  const restoreFocus = document.activeElement instanceof HTMLButtonElement && document.activeElement.dataset.photoStep;
   openAsset(files[(index + direction + files.length) % files.length]);
+  if (restoreFocus) assetContent?.querySelector<HTMLButtonElement>(`[data-photo-step="${restoreFocus}"]`)?.focus();
 }
 all<HTMLAnchorElement>('a[data-preview]').forEach(link => link.addEventListener('click', event => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -235,6 +267,7 @@ type Command = { name: string; hint?: string; href?: string; download?: boolean;
 const commands: Command[] = [
   { name: 'Go to Home', href: '/#home' }, { name: 'View Projects', href: '/projects' },
   { name: 'View Experience', href: '/#experience' }, { name: 'View Achievements', href: '/#achievements' },
+  { name: 'Open Achievement Gallery', href: '/achievements/gallery', hint: 'Hackathon and award photos' },
   { name: 'Open Recruiter View', href: '/recruiter', hint: 'Summary and printable profile' },
   { name: 'Download Résumé', href: profile.resume, download: true },
   { name: 'Open GitHub', href: profile.github }, { name: 'Open LinkedIn', href: profile.linkedin },
