@@ -162,7 +162,7 @@ export type Certificate = { id: string; name: string; issuer: string; date: stri
 export const certificates: Certificate[] = [
   { id: 'knowation-techknow', name: 'Techknow 2.0 · 24-Hour Hackathon', issuer: 'Knowvation Learnings Pvt. Ltd.', date: '7–9 March 2025', category: 'Hackathon', file: 'Knowation Learning Hackathon.pdf' },
   { id: 'vynedam-mrdu', name: 'Vynedam Hackathon', issuer: 'MRDU', date: '2025', category: 'Hackathon', file: 'Vynedam Hackathon MRDU.pdf' },
-  { id: 'rivicq-hwa26', name: 'Rivicq · Top 30 Teams', issuer: 'Narsimha Reddy Engineering College', date: '2026', category: 'Hackathon', credential: 'HWA26-AWHD', file: 'HWA26-AWHD-GUJJULA_NAVEEN_REDDY.pdf' },
+  { id: 'rivicq-hwa26', name: 'Rivicq · Top 30 Teams', issuer: 'Narsimha Reddy Engineering College', date: '18–20 December 2026', category: 'Hackathon', credential: 'HWA26-AWHD', file: 'HWA26-AWHD-GUJJULA_NAVEEN_REDDY.pdf' },
   { id: 'ai-fluency', name: 'AI Fluency for Students', issuer: 'Anthropic Education', date: '17 March 2026', category: 'Learning', file: 'Certificate for AI Fluency For Students ( Anthropic ).pdf' },
   { id: 'codestorm-2025', name: 'CODESTORM 2K25', issuer: 'Narsimha Reddy Engineering College', date: '26 April 2025', category: 'Hackathon', file: 'CODESTROM-2K25 (8hrs) Second Prize.pdf' },
   { id: 'nyxora', name: 'NYXORA 2K26', issuer: 'Malla Reddy Engineering College & Management Sciences', date: '26–27 March 2026', category: 'Hackathon', credential: 'UID-416', file: 'GUJJULA NAVEEN REDDY_Certificate_Participation_UID-416 Top 20.pdf' },
