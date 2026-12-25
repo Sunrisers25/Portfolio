@@ -159,6 +159,15 @@ export const projects: Project[] = [
 
 export type Certificate = { id: string; name: string; issuer: string; date: string; category: string; file: string; credential?: string };
 export const certificates: Certificate[] = [
+  { id: 'beacons-ai-foundry', name: "Beacon's AI Foundry · Participation", issuer: "Beacon's AI Foundry", date: '2026', category: 'Hackathon', file: "Beacon's AI Foundry Participation Certificate.pdf" },
+  { id: 'sunset-hackwave-3', name: 'Build by SunSet Hackwave 3.0 · Participation', issuer: 'SunSet Hackwave', date: '2026', category: 'Hackathon', file: 'Build by SunSet Hackwave 3.0 Particiaption Certificate.pdf' },
+  { id: 'cybersec-conclave-nj', name: 'Cyber Security Conclave · New Jersey Chapter', issuer: 'Virtual Conclave', date: '2026', category: 'Workshop', file: 'Cyber Security Conclave New-Jersey Chapter Virtual Conclave Participation.pdf' },
+  { id: 'hwh-2', name: 'Hack with Hyderabad 2.0 · Participation', issuer: 'Hack with Hyderabad', date: '2025', category: 'Hackathon', file: 'Hack with Hyderabad 2.0 Participation certificate.pdf' },
+  { id: 'hwh-3', name: 'Hack with Hyderabad 3.0 · Participation', issuer: 'Hack with Hyderabad', date: '2026', category: 'Hackathon', file: 'Hack with Hyderabad 3.0 Participation certificate.pdf' },
+  { id: 'hackwave-cybersec', name: 'Hackwave Cyber-Security Conclave', issuer: 'Hackwave', date: '2026', category: 'Workshop', file: 'Hackwave Cyber-Security Conclave Participation Certificate.pdf' },
+  { id: 'tricity-jury', name: 'Tri-City AI-THON 2026 · Jury Certificate', issuer: 'Centle Tri-City AI-Thon', date: '10–11 October 2026', category: 'Mentorship', file: 'Tri-City AI-THON 2026 Jury Certificate.pdf' },
+  { id: 'tricity-mentor', name: 'Tri-City AI-THON 2026 · Mentor Certificate', issuer: 'Centle Tri-City AI-Thon', date: '10–11 October 2026', category: 'Mentorship', file: 'Tri-City AI-THON 2026 Mentor Certificate.pdf' },
+  { id: 'utkarsh-2026', name: 'Utkarsh 2026 · Participation', issuer: 'Utkarsh', date: '2026', category: 'Hackathon', file: 'Utkarsh 2026 Participation Certificate.pdf' },
   { id: 'codesprint-2026', name: 'CodeSprint 2K26 · 2nd Prize', issuer: 'CodeSprint', date: '2026', category: 'Hackathon', file: 'CodeSprint-2026 Certificate.pdf' },
   { id: 'technidhi-2026', name: 'TECHNIDHI 2026 · Participation', issuer: 'TECHNIDHI', date: '2026', category: 'Hackathon', file: 'TECHNIDHI 2026 Participation Certificate.pdf' },
   { id: 'ai-fluency-framework', name: 'AI Fluency Framework & Foundations', issuer: 'Anthropic Education', date: '2026', category: 'Learning', file: 'Certificate for AI Fluency Framework & Foundations.pdf' },
