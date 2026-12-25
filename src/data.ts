@@ -37,9 +37,9 @@ const stage = (name: string, detail: string) => ({ name, detail });
 
 export const projects: Project[] = [
   {
-    id: 'rivicq', name: 'RIVICQ', domain: 'Cybersecurity and AI', featured: true, status: 'Project brief',
+    id: 'rivicq', name: 'RIVICQ', domain: 'Cybersecurity and AI', featured: true, status: 'Public repository',
     description: 'A governance platform designed to give security teams a central inventory of cryptographic assets and track compliance and remediation work.',
-    categories: ['Cybersecurity', 'Automation'], stack: [],
+    categories: ['Cybersecurity', 'Automation'], stack: [], github: repo('hwa26-awhd'),
     problem: 'Security teams need to know where cryptographic assets are in use and who owns follow-up work.',
     solution: 'Centralize asset records, security reporting, and remediation status in a governance dashboard.',
     flow: [stage('Asset records', 'Represent approved inventory data and ownership.'), stage('Governance dashboard', 'Organize inventory, compliance status, and report summaries.'), stage('Remediation tracking', 'Record follow-up work and ownership.')],
