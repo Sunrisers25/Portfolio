@@ -218,7 +218,7 @@ export const startup = {
 };
 
 export const impact = [
-  { value: 15, prefix: 'Top ', label: 'At Avinya 2K25' },
+  { value: 5, suffix: 'x', label: 'Hackathon winner' },
   { value: projects.filter(project => project.github).length, prefix: '', label: 'Projects with public code' },
   { value: certificates.length, prefix: '', label: 'Certificates available' }
 ];
