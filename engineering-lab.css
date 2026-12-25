@@ -205,11 +205,11 @@ select { width: auto; }
 .dashboard-grid .panel > a { display: block; overflow-wrap: anywhere; }
 .dashboard-loading { border: 1px solid var(--border); padding: 22px; margin-bottom: 14px; border-radius: 12px; background: var(--surface); }
 .event { overflow-wrap: anywhere; font-size: .87rem; }
-.gallery-grid { columns: 3 220px; gap: 16px; }
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; align-items: start; }
 .gallery-event { border-top: 1px solid var(--border); margin-top: 24px; padding-top: 18px; }
 .gallery-event h2 { font-size: clamp(1.2rem, 2.4vw, 1.75rem); margin-bottom: 12px; }
-.gallery-grid figure { break-inside: avoid; margin-bottom: 16px; }
-.gallery-grid img { border-radius: 12px; }
+.gallery-grid figure { margin: 0; }
+.gallery-grid img { width: 100%; height: auto; border-radius: 12px; }
 .gallery-grid figcaption { font-size: .86rem; color: var(--muted); }
 .insights .button { margin-top: 0; }
 
