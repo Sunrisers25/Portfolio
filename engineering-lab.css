@@ -1,14 +1,3 @@
-.nav-monogram,
-.lab-brand-surname,
-.lab-portrait-caption,
-.lab-work-link {
-  display: none;
-}
-
-.tb-lab {
-  background: #b9dba5;
-}
-
 body[data-theme="lab"] {
   color-scheme: dark;
   --primary: #b9dba5;
@@ -37,17 +26,11 @@ body[data-theme="lab"] {
   --font-display: 'Space Grotesk', system-ui, sans-serif;
   --font-body: system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', Consolas, monospace;
+  --transition-main: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   --frame: 1160px;
   --gutter: clamp(16px, 4.6vw, 64px);
   --nav-height: 68px;
   background: var(--bg);
-}
-
-[data-theme="lab"]::before,
-[data-theme="lab"]::after,
-[data-theme="lab"] :is(#boot-screen, .ambient-glow-container, .hero-bg, .hero-corner, .hero-initials),
-[data-theme="lab"] .hero-img-frame::before {
-  display: none;
 }
 
 [data-theme="lab"] #navbar {
@@ -69,7 +52,6 @@ body[data-theme="lab"] {
   white-space: nowrap;
 }
 
-[data-theme="lab"] .lab-brand-surname { display: inline; }
 [data-theme="lab"] .nav-monogram {
   display: grid;
   place-items: center;
@@ -343,7 +325,7 @@ body[data-theme="lab"] {
 }
 
 [data-theme="lab"] :is(.stat-box, .cert-card)::before { background: var(--primary); }
-[data-theme="lab"] :is(.fg input, .fg textarea, .theme-controller-wrap, .ai-fab, .ai-input-container input) {
+[data-theme="lab"] :is(.fg input, .fg textarea, .ai-fab, .ai-input-container input) {
   border-radius: 0;
   box-shadow: none;
 }
@@ -391,14 +373,6 @@ body[data-theme="lab"] {
 }
 
 @media (max-width: 420px) {
-  [data-theme="lab"] .theme-controller-wrap {
-    left: 12px;
-    gap: 6px;
-  }
-  [data-theme="lab"] .theme-btn {
-    width: 20px;
-    height: 20px;
-  }
   [data-theme="lab"] .ai-fab {
     right: 12px;
     padding-inline: 10px;

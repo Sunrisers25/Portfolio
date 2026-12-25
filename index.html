@@ -45,109 +45,6 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
 
   <style>
-    :root {
-      /* Theme 1: Cosmic Sunset (Default) */
-      --primary: #8b5cf6;
-      --primary-rgb: 139, 92, 246;
-      --primary-dark: #6d28d9;
-      --secondary: #ec4899;
-      --secondary-rgb: 236, 72, 153;
-      --accent: #10b981;
-      --accent-rgb: 16, 185, 129;
-      --warning: #f59e0b;
-      --warning-rgb: 245, 158, 11;
-
-      --bg: #030209;
-      --bg2: #080614;
-      --bg3: #0c0922;
-      --bg4: #130e2f;
-      --card: rgba(12, 9, 28, 0.45);
-      --card-hover: rgba(22, 16, 48, 0.7);
-
-      --border: rgba(139, 92, 246, 0.12);
-      --border-glow: rgba(236, 72, 153, 0.3);
-      --text: #f8fafc;
-      --text2: #cbd5e1;
-      --text3: #64748b;
-      --glow: 0 0 25px rgba(139, 92, 246, 0.2);
-      --glow2: 0 0 50px rgba(236, 72, 153, 0.12);
-
-      --font-display: 'Outfit', sans-serif;
-      --font-body: 'Plus Jakarta Sans', sans-serif;
-      --font-mono: 'Fira Code', monospace;
-
-      --transition-main: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    /* Theme 2: Aurora Glow (Cyan, Teal, Lime) */
-    body[data-theme="aurora"] {
-      --primary: #06b6d4;
-      --primary-rgb: 6, 182, 212;
-      --primary-dark: #0891b2;
-      --secondary: #10b981;
-      --secondary-rgb: 16, 185, 129;
-      --accent: #a3e635;
-      --accent-rgb: 163, 230, 53;
-
-      --bg: #020617;
-      --bg2: #0f172a;
-      --bg3: #1e293b;
-      --bg4: #334155;
-      --card: rgba(15, 23, 42, 0.45);
-      --card-hover: rgba(30, 41, 59, 0.7);
-
-      --border: rgba(6, 182, 212, 0.15);
-      --border-glow: rgba(16, 185, 129, 0.35);
-      --glow: 0 0 25px rgba(6, 182, 212, 0.2);
-      --glow2: 0 0 50px rgba(16, 185, 129, 0.12);
-    }
-
-    /* Theme 3: Midnight Ocean (Blue, Indigo, Rose) */
-    body[data-theme="ocean"] {
-      --primary: #2563eb;
-      --primary-rgb: 37, 99, 235;
-      --primary-dark: #1d4ed8;
-      --secondary: #06b6d4;
-      --secondary-rgb: 6, 182, 212;
-      --accent: #ec4899;
-      --accent-rgb: 236, 72, 153;
-
-      --bg: #030712;
-      --bg2: #0b1329;
-      --bg3: #111c3a;
-      --bg4: #1c2b53;
-      --card: rgba(11, 19, 41, 0.45);
-      --card-hover: rgba(17, 28, 58, 0.7);
-
-      --border: rgba(37, 99, 235, 0.15);
-      --border-glow: rgba(6, 182, 212, 0.35);
-      --glow: 0 0 25px rgba(37, 99, 235, 0.2);
-      --glow2: 0 0 50px rgba(6, 182, 212, 0.12);
-    }
-
-    /* Theme 4: Cyberpunk Cyber (Pink, Yellow, Orange) */
-    body[data-theme="cyberpunk"] {
-      --primary: #ff007f;
-      --primary-rgb: 255, 0, 127;
-      --primary-dark: #cc0066;
-      --secondary: #fbbf24;
-      --secondary-rgb: 251, 191, 36;
-      --accent: #00f0ff;
-      --accent-rgb: 0, 240, 255;
-
-      --bg: #0b050c;
-      --bg2: #160a19;
-      --bg3: #220f26;
-      --bg4: #331539;
-      --card: rgba(22, 10, 25, 0.45);
-      --card-hover: rgba(36, 15, 41, 0.7);
-
-      --border: rgba(255, 0, 127, 0.15);
-      --border-glow: rgba(251, 191, 36, 0.35);
-      --glow: 0 0 25px rgba(255, 0, 127, 0.2);
-      --glow2: 0 0 50px rgba(0, 240, 255, 0.12);
-    }
-
     * {
       margin: 0;
       padding: 0;
@@ -161,100 +58,9 @@
     body {
       font-family: var(--font-body);
       background: var(--bg);
-      background-image: radial-gradient(circle at 50% 0%, rgba(var(--primary-rgb), 0.08) 0%, rgba(var(--bg-rgb), 0) 60%);
       color: var(--text);
       overflow-x: hidden;
-      transition: background-color 0.8s ease, background-image 0.8s ease;
       position: relative;
-    }
-
-    /* Premium subtle engineering mesh grid overlay */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.012) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
-      background-size: 48px 48px;
-      pointer-events: none;
-      opacity: 0.95;
-    }
-
-    /* Premium interactive cursor glow spotlight */
-    body::after {
-      content: '';
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-          rgba(var(--primary-rgb), 0.08),
-          transparent 45%);
-      pointer-events: none;
-      transition: background 0.8s ease;
-    }
-
-    /* ─── AMBIENT GLOW BLOBS ─── */
-    .ambient-glow-container {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      overflow: hidden;
-      pointer-events: none;
-      filter: blur(130px);
-      opacity: 0.55;
-      transition: opacity 0.5s ease;
-    }
-
-    .ambient-blob {
-      position: absolute;
-      border-radius: 50%;
-      mix-blend-mode: screen;
-      animation: drift-glow 25s infinite alternate ease-in-out;
-    }
-
-    .blob-primary {
-      top: -10%;
-      left: -10%;
-      width: 55vw;
-      height: 55vw;
-      background: radial-gradient(circle, rgba(var(--primary-rgb), 0.45) 0%, rgba(0, 0, 0, 0) 70%);
-      animation-duration: 22s;
-    }
-
-    .blob-secondary {
-      bottom: -15%;
-      right: -10%;
-      width: 60vw;
-      height: 60vw;
-      background: radial-gradient(circle, rgba(var(--secondary-rgb), 0.35) 0%, rgba(0, 0, 0, 0) 70%);
-      animation-duration: 28s;
-      animation-delay: -5s;
-    }
-
-    .blob-accent {
-      top: 35%;
-      left: 25%;
-      width: 45vw;
-      height: 45vw;
-      background: radial-gradient(circle, rgba(var(--accent-rgb), 0.3) 0%, rgba(0, 0, 0, 0) 70%);
-      animation-duration: 32s;
-      animation-delay: -12s;
-    }
-
-    @keyframes drift-glow {
-      0% {
-        transform: translate(0, 0) scale(1);
-      }
-
-      50% {
-        transform: translate(8%, 6%) scale(1.1);
-      }
-
-      100% {
-        transform: translate(-6%, 10%) scale(0.9);
-      }
     }
 
     /* ─── SCROLLBAR ─── */
@@ -269,148 +75,6 @@
     ::-webkit-scrollbar-thumb {
       background: linear-gradient(180deg, var(--primary), var(--secondary));
       border-radius: 3px;
-    }
-
-    /* ─── BOOT SCREEN ─── */
-    #boot-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: var(--bg);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 24px;
-    }
-
-    .boot-logo {
-      font-family: var(--font-display);
-      font-size: 96px;
-      font-weight: 900;
-      background: linear-gradient(135deg, var(--text) 20%, var(--primary) 60%, var(--secondary) 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      text-shadow: var(--glow);
-      animation: float-logo 2.5s infinite alternate ease-in-out;
-      position: relative;
-      z-index: 2;
-    }
-
-    @keyframes float-logo {
-      0% {
-        transform: translateY(0);
-        filter: drop-shadow(0 0 10px rgba(var(--primary-rgb), 0.2));
-      }
-
-      100% {
-        transform: translateY(-10px);
-        filter: drop-shadow(0 0 25px rgba(var(--secondary-rgb), 0.4));
-      }
-    }
-
-    .boot-text {
-      font-family: var(--font-mono);
-      color: var(--accent);
-      font-size: 13px;
-      letter-spacing: 4px;
-      font-weight: 500;
-      text-shadow: 0 0 8px rgba(var(--accent-rgb), 0.4);
-      position: relative;
-      z-index: 2;
-    }
-
-    .boot-bar {
-      width: 260px;
-      height: 4px;
-      background: rgba(var(--primary-rgb), 0.1);
-      border-radius: 999px;
-      overflow: hidden;
-      position: relative;
-      z-index: 2;
-    }
-
-    .boot-fill {
-      height: 100%;
-      width: 0;
-      background: linear-gradient(90deg, var(--primary), var(--secondary));
-      border-radius: 999px;
-      animation: load 2s cubic-bezier(0.65, 0.05, 0.36, 1) forwards;
-    }
-
-    @keyframes load {
-      to {
-        width: 100%;
-      }
-    }
-
-    /* ─── FLOATING THEME SELECTOR ─── */
-    .theme-controller-wrap {
-      position: fixed;
-      bottom: 30px;
-      left: 30px;
-      z-index: 999;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(var(--primary-rgb), 0.05);
-      backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      border-radius: 9999px;
-      padding: 6px 12px;
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-      transition: var(--transition-main);
-    }
-
-    .theme-controller-wrap:hover {
-      border-color: rgba(var(--primary-rgb), 0.3);
-      transform: translateY(-2px);
-    }
-
-    .theme-btn {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: 2px solid transparent;
-      cursor: pointer;
-      transition: var(--transition-main);
-      position: relative;
-    }
-
-    .theme-btn:hover {
-      transform: scale(1.2);
-    }
-
-    .theme-btn.active {
-      border-color: var(--text);
-      transform: scale(1.1);
-    }
-
-    .tb-cosmic {
-      background: linear-gradient(135deg, #8b5cf6, #ec4899);
-    }
-
-    .tb-aurora {
-      background: linear-gradient(135deg, #06b6d4, #10b981);
-    }
-
-    .tb-ocean {
-      background: linear-gradient(135deg, #2563eb, #ec4899);
-    }
-
-    .tb-cyberpunk {
-      background: linear-gradient(135deg, #ff007f, #fbbf24);
-    }
-
-    .theme-label {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      color: var(--text2);
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      margin-right: 4px;
-      font-weight: 500;
     }
 
     /* ─── NAVBAR ─── */
@@ -866,35 +530,6 @@
       transition: var(--transition-main);
     }
 
-    .hero-img-frame::before {
-      content: '';
-      position: absolute;
-      inset: -4px;
-      background: linear-gradient(135deg, var(--primary), transparent, var(--secondary));
-      border-radius: 28px;
-      z-index: -1;
-      animation: rot-border 6s linear infinite;
-    }
-
-    @keyframes rot-border {
-      0% {
-        transform: rotate(0deg);
-      }
-
-      100% {
-        transform: rotate(360deg);
-      }
-    }
-
-    .hero-initials {
-      font-family: var(--font-display);
-      font-size: 96px;
-      font-weight: 900;
-      color: rgba(var(--primary-rgb), 0.08);
-      letter-spacing: -6px;
-      user-select: none;
-    }
-
     .hero-profile-img {
       width: 100%;
       height: 100%;
@@ -917,62 +552,6 @@
       opacity: 1;
       filter: grayscale(0%) contrast(100%);
       transform: scale(1.03);
-    }
-
-    .hero-badge {
-      position: absolute;
-      bottom: -12px;
-      right: -12px;
-      background: rgba(var(--bg3), 0.8);
-      border: 1px solid var(--border-glow);
-      backdrop-filter: blur(16px);
-      border-radius: 16px;
-      padding: 12px 18px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-      z-index: 3;
-    }
-
-    .hero-badge-val {
-      font-family: var(--font-display);
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--secondary);
-      line-height: 1.1;
-    }
-
-    .hero-badge-label {
-      font-size: 10px;
-      color: var(--text3);
-      letter-spacing: 1px;
-      font-weight: 600;
-      text-transform: uppercase;
-      margin-top: 2px;
-    }
-
-    .hero-corner {
-      display: none;
-    }
-
-    /* Replaced by border gradient */
-
-    /* BG grid */
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      overflow: hidden;
-      opacity: 0.4;
-    }
-
-    .hero-bg::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(var(--primary-rgb), 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(var(--primary-rgb), 0.05) 1px, transparent 1px);
-      background-size: 50px 50px;
-      mask-image: radial-gradient(circle at 50% 50%, black 30%, transparent 80%);
     }
 
     /* ─── ABOUT ─── */
@@ -2381,12 +1960,6 @@
         gap: 10px;
         text-align: center;
       }
-
-      .theme-controller-wrap {
-        bottom: 20px;
-        left: 20px;
-        padding: 4px 8px;
-      }
     }
 
     /* ─── MODAL NAVIGATION ─── */
@@ -2475,15 +2048,6 @@
         text-align: center !important;
         justify-content: center !important;
       }
-    }
-
-    #bg-canvas {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      opacity: 0.45;
-      transition: opacity 0.5s ease;
     }
 
     /* ─── FLOATING AI ASSISTANT ─── */
@@ -2857,36 +2421,9 @@
 
 <body data-theme="lab">
 
-  <!-- AMBIENT GLOW BLOBS -->
-  <div class="ambient-glow-container">
-    <div class="ambient-blob blob-primary"></div>
-    <div class="ambient-blob blob-secondary"></div>
-    <div class="ambient-blob blob-accent"></div>
-  </div>
-
-  <!-- THEME CONTROLLER -->
-  <div class="theme-controller-wrap" role="group" aria-label="Portfolio theme">
-    <span class="theme-label">Aesthetic</span>
-    <button type="button" class="theme-btn tb-lab active" title="Engineering Lab" aria-label="Engineering Lab" aria-pressed="true" onclick="switchTheme('lab')"></button>
-    <button type="button" class="theme-btn tb-cosmic" title="Cosmic Sunset" aria-label="Cosmic Sunset" aria-pressed="false" onclick="switchTheme('cosmic')"></button>
-    <button type="button" class="theme-btn tb-aurora" title="Aurora Glow" aria-label="Aurora Glow" aria-pressed="false" onclick="switchTheme('aurora')"></button>
-    <button type="button" class="theme-btn tb-ocean" title="Midnight Ocean" aria-label="Midnight Ocean" aria-pressed="false" onclick="switchTheme('ocean')"></button>
-    <button type="button" class="theme-btn tb-cyberpunk" title="Cyberpunk Cyber" aria-label="Cyberpunk Cyber" aria-pressed="false" onclick="switchTheme('cyberpunk')"></button>
-  </div>
-
-  <!-- BOOT SCREEN -->
-  <div id="boot-screen">
-    <canvas id="bg-canvas"></canvas>
-    <div class="boot-logo">N</div>
-    <div class="boot-text">INITIALIZING ENVIRONMENT...</div>
-    <div class="boot-bar">
-      <div class="boot-fill"></div>
-    </div>
-  </div>
-
   <!-- NAVBAR -->
   <nav id="navbar">
-    <a href="#home" class="nav-brand"><span class="nav-monogram" aria-hidden="true">NR</span><span>Naveen<span class="lab-brand-surname"> Reddy</span></span></a>
+    <a href="#home" class="nav-brand"><span class="nav-monogram" aria-hidden="true">NR</span><span>Naveen Reddy</span></a>
     <ul class="nav-links" id="nav-links">
       <a href="#home">Home</a>
       <a href="#services">Works</a>
@@ -2904,7 +2441,6 @@
 
   <!-- ═══════════ HERO ═══════════ -->
   <section id="home">
-    <div class="hero-bg"></div>
     <div class="hero-grid">
       <div>
         <div class="hero-tag">
@@ -2935,11 +2471,6 @@
       </div>
       <figure class="hero-img-wrap">
         <div class="hero-img-frame">
-          <div class="hero-corner tl"></div>
-          <div class="hero-corner tr"></div>
-          <div class="hero-corner bl"></div>
-          <div class="hero-corner br"></div>
-          <div class="hero-initials">GN</div>
           <img src="profile.jpg" alt="Naveen Reddy" class="hero-profile-img" />
         </div>
         <figcaption class="lab-portrait-caption"><span>Gujjula Naveen Reddy</span><span>NRCM · Class of 2028</span></figcaption>
@@ -3551,49 +3082,6 @@
   <div id="toast">✅ Your message has been sent successfully!</div>
 
   <script>
-    /* ── Theme Switcher ── */
-    const themePreferenceKey = 'naveen-portfolio-design';
-    function applyTheme(themeName) {
-      document.body.dataset.theme = themeName;
-      document.querySelectorAll('.theme-btn').forEach(btn => {
-        const active = btn.classList.contains('tb-' + themeName);
-        btn.classList.toggle('active', active);
-        btn.setAttribute('aria-pressed', String(active));
-      });
-    }
-
-    function switchTheme(themeName) {
-      applyTheme(themeName);
-      try {
-        localStorage.setItem(themePreferenceKey, themeName);
-      } catch {
-        // Theme changes are still available without storage.
-      }
-    }
-
-    try {
-      const savedTheme = localStorage.getItem(themePreferenceKey);
-      if (['lab', 'cosmic', 'aurora', 'ocean', 'cyberpunk'].includes(savedTheme)) {
-        applyTheme(savedTheme);
-      }
-    } catch {
-      // Keep the default design when storage is unavailable.
-    }
-
-    /* ── Boot screen ── */
-    const bootScreen = document.getElementById('boot-screen');
-    if (document.body.dataset.theme === 'lab') {
-      bootScreen.style.display = 'none';
-    } else {
-      window.addEventListener('load', () => {
-        setTimeout(() => {
-          bootScreen.style.transition = 'opacity 0.6s';
-          bootScreen.style.opacity = '0';
-          setTimeout(() => bootScreen.style.display = 'none', 600);
-        }, 2400);
-      });
-    }
-
     /* ── Project details mapping ── */
     const projectDetails = {
       'pharmacare': `
@@ -3920,12 +3408,6 @@
       });
     });
 
-    /* ── Mouse Spotlight Glow Tracking ── */
-    window.addEventListener('mousemove', (e) => {
-      document.documentElement.style.setProperty('--mouse-x', `${e.clientX}px`);
-      document.documentElement.style.setProperty('--mouse-y', `${e.clientY}px`);
-    }, { passive: true });
-
     /* ── Mobile nav ── */
     function toggleNav() {
       document.getElementById('nav-links').classList.toggle('open');
@@ -3984,161 +3466,6 @@
         setTimeout(() => { errorEl.style.display = 'none'; }, 10000);
       });
     }
-
-    /* ─── CONSTELLATION PARTICLE NETWORK ─── */
-    (function () {
-      const canvas = document.getElementById('bg-canvas');
-      if (!canvas || bootScreen.style.display === 'none') return;
-
-      const ctx = canvas.getContext('2d');
-      let particles = [];
-      let particleCount = 120;
-      let connectionDistance = 120;
-      const particleSpeed = 0.7;
-      const particleRadius = 2.5;
-
-      let width, height;
-
-      function resizeCanvas() {
-        width = (canvas.width = window.innerWidth);
-        height = (canvas.height = window.innerHeight);
-
-        if (width < 768) {
-          particleCount = 50;
-          connectionDistance = 80;
-        } else {
-          particleCount = 120;
-          connectionDistance = 120;
-        }
-      }
-
-      window.addEventListener('resize', () => {
-        resizeCanvas();
-        init();
-      });
-
-      let mouse = { x: null, y: null, radius: 180 };
-      window.addEventListener('mousemove', (e) => {
-        mouse.x = e.clientX;
-        mouse.y = e.clientY;
-      });
-      window.addEventListener('mouseleave', () => {
-        mouse.x = null;
-        mouse.y = null;
-      });
-
-      // Get primary theme color from CSS variables
-      function getThemeColor() {
-        return getComputedStyle(document.body).getPropertyValue('--primary').trim();
-      }
-
-      class Particle {
-        constructor() {
-          this.x = Math.random() * width;
-          this.y = Math.random() * height;
-          this.vx = (Math.random() - 0.5) * particleSpeed;
-          this.vy = (Math.random() - 0.5) * particleSpeed;
-          this.radius = Math.random() * particleRadius + 1;
-        }
-
-        update() {
-          this.x += this.vx;
-          this.y += this.vy;
-
-          // Bounce off bounds
-          if (this.x < 0 || this.x > width) this.vx *= -1;
-          if (this.y < 0 || this.y > height) this.vy *= -1;
-
-          // Mouse interaction
-          if (mouse.x !== null) {
-            const dx = this.x - mouse.x;
-            const dy = this.y - mouse.y;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-            if (dist < mouse.radius) {
-              const force = (mouse.radius - dist) / mouse.radius;
-              this.x += (dx / dist) * force * 1.5;
-              this.y += (dy / dist) * force * 1.5;
-            }
-          }
-        }
-
-        draw() {
-          ctx.fillStyle = getThemeColor();
-          ctx.beginPath();
-          ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-
-      function init() {
-        particles = [];
-        for (let i = 0; i < particleCount; i++) {
-          particles.push(new Particle());
-        }
-      }
-
-      function animate() {
-        if (bootScreen.style.display === 'none') {
-          // Stop animation and clear particles to free memory
-          particles = [];
-          return;
-        }
-
-        ctx.clearRect(0, 0, width, height);
-
-        // Update and draw particles
-        particles.forEach(p => {
-          p.update();
-          p.draw();
-        });
-
-        // Draw connecting lines
-        const color = getThemeColor();
-        for (let i = 0; i < particles.length; i++) {
-          for (let j = i + 1; j < particles.length; j++) {
-            const dx = particles[i].x - particles[j].x;
-            const dy = particles[i].y - particles[j].y;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-
-            if (dist < connectionDistance) {
-              const alpha = (1 - (dist / connectionDistance)) * 0.25;
-              ctx.strokeStyle = color;
-              ctx.globalAlpha = alpha;
-              ctx.lineWidth = 0.8;
-              ctx.beginPath();
-              ctx.moveTo(particles[i].x, particles[i].y);
-              ctx.lineTo(particles[j].x, particles[j].y);
-              ctx.stroke();
-              ctx.globalAlpha = 1.0;
-            }
-          }
-
-          // Connect to mouse
-          if (mouse.x !== null) {
-            const dx = particles[i].x - mouse.x;
-            const dy = particles[i].y - mouse.y;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-            if (dist < mouse.radius) {
-              const alpha = (1 - (dist / mouse.radius)) * 0.4;
-              ctx.strokeStyle = color;
-              ctx.globalAlpha = alpha;
-              ctx.lineWidth = 1.2;
-              ctx.beginPath();
-              ctx.moveTo(particles[i].x, particles[i].y);
-              ctx.lineTo(mouse.x, mouse.y);
-              ctx.stroke();
-              ctx.globalAlpha = 1.0;
-            }
-          }
-        }
-
-        requestAnimationFrame(animate);
-      }
-
-      resizeCanvas();
-      init();
-      animate();
-    })();
 
     /* ─── FLOATING AI PORTFOLIO ASSISTANT ─── */
     let aiVoiceActive = false;
