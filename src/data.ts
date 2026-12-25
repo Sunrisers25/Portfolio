@@ -227,6 +227,14 @@ export const interests = ['Coding', 'AI/ML', 'Hackathons & events', 'Learning', 
 export type GalleryPhoto = { src: string; alt: string; category: string; caption: string; width: number; height: number; achievementId?: string };
 export const gallery: GalleryPhoto[] = [
   {
+    src: '/media/spec-hack-2026-winner.webp',
+    alt: 'SPEC Industry Hack 2K26 winning moment',
+    category: 'Hackathon',
+    caption: 'SPEC Industry Hack 2K26 · Winning moment',
+    width: 1079,
+    height: 1349
+  },
+  {
     src: '/media/avinya-2026-winner.webp',
     alt: 'Avinya 2.0 2K26 winning moment',
     category: 'Hackathon',
