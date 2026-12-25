@@ -224,7 +224,17 @@ export const impact = [
 
 export const interests = ['Coding', 'AI/ML', 'Hackathons & events', 'Learning', 'Music', 'Riding', 'Gaming'];
 export type GalleryPhoto = { src: string; alt: string; category: string; caption: string; width: number; height: number; achievementId?: string };
-export const gallery: GalleryPhoto[] = [];
+export const gallery: GalleryPhoto[] = [
+  {
+    src: 'Codestrom 2k25 Prize Winner Moment.jpeg',
+    alt: 'CODESTORM 2K25 prize winner moment',
+    category: 'Hackathon',
+    caption: 'CODESTORM 2K25 · Second Prize winner moment',
+    width: 1024,
+    height: 1280,
+    achievementId: 'codestorm-2025'
+  }
+];
 export const achievementPhotos = gallery.filter(photo =>
   achievements.some(item => photo.achievementId === item.id)
 );
