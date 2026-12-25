@@ -160,6 +160,12 @@ export const projects: Project[] = [
 
 export type Certificate = { id: string; name: string; issuer: string; date: string; category: string; file: string; credential?: string };
 export const certificates: Certificate[] = [
+  { id: 'certificate-a7j8xh5hx6pu-1794069623', name: 'Certificate · a7j8xh5hx6pu', issuer: 'Verified Certificate', date: '2026', category: 'Learning', file: 'certificate-a7j8xh5hx6pu-1794069623.pdf' },
+  { id: 'certificate-d2tecaegmwzy-1794073721', name: 'Certificate · d2tecaegmwzy', issuer: 'Verified Certificate', date: '2026', category: 'Learning', file: 'certificate-d2tecaegmwzy-1794073721.pdf' },
+  { id: 'certificate-e36pnoqizxv3-1794070329', name: 'Certificate · e36pnoqizxv3', issuer: 'Verified Certificate', date: '2026', category: 'Learning', file: 'certificate-e36pnoqizxv3-1794070329.pdf' },
+  { id: 'certificate-sf9xbvhtz2sb-1794069881', name: 'Certificate · sf9xbvhtz2sb', issuer: 'Verified Certificate', date: '2026', category: 'Learning', file: 'certificate-sf9xbvhtz2sb-1794069881.pdf' },
+  { id: 'certificate-vzz6mfykuscs-1794069383', name: 'Certificate · vzz6mfykuscs', issuer: 'Verified Certificate', date: '2026', category: 'Learning', file: 'certificate-vzz6mfykuscs-1794069383.pdf' },
+  { id: 'certificate-wvhjaiqwcg85-1794070726', name: 'Certificate · wvhjaiqwcg85', issuer: 'Verified Certificate', date: '2026', category: 'Learning', file: 'certificate-wvhjaiqwcg85-1794070726.pdf' },
   { id: 'avinya-2026', name: 'Avinya 2.0 2K26', issuer: 'Anurag University', date: '2026', category: 'Hackathon', file: 'AVINYA 2.0 2K26.pdf' },
   { id: 'spec-hack-2026', name: 'SPEC Industry Hack 2K26', issuer: 'SPEC', date: '2026', category: 'Hackathon', file: 'SPEC INDUSTRY HACK 2K26.pdf' },
   { id: 'summer-saas-mentor', name: 'Summer SaaS Mentor Certificate', issuer: 'Summer SaaS', date: '2026', category: 'Mentorship', file: 'Summer SaaS Mentor Certificate.pdf' },
