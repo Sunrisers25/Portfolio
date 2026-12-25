@@ -145,8 +145,7 @@ export const projects: Project[] = [
     next: 'Evaluate detections against labeled cases and document how estimates vary with image quality.'
   },
   ...([
-    ['ultrasonic-radar', 'Ultrasonic Radar System', 'Explores distance sensing and visualization for a hardware radar demonstrator.', ['Ultrasonic sensors']],
-    ['arduino-robot-car', 'Arduino Robot Car', 'Explores sensor inputs and motor control in a small robotics project.', ['Arduino', 'Sensors', 'Robotics']]
+
   ] as const).map(([id, name, description, stack]): Project => ({
     id, name, description, domain: 'Hardware and IoT', status: 'Project brief', categories: ['IoT'], stack: [...stack],
     problem: 'Read sensor signals and turn them into a usable prototype behavior.',
