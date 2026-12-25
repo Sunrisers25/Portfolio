@@ -37,7 +37,7 @@
 
   <!-- Google Fonts -->
   <link
-    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
@@ -2852,9 +2852,10 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="engineering-lab.css" />
 </head>
 
-<body>
+<body data-theme="lab">
 
   <!-- AMBIENT GLOW BLOBS -->
   <div class="ambient-glow-container">
@@ -2864,12 +2865,13 @@
   </div>
 
   <!-- THEME CONTROLLER -->
-  <div class="theme-controller-wrap">
+  <div class="theme-controller-wrap" role="group" aria-label="Portfolio theme">
     <span class="theme-label">Aesthetic</span>
-    <div class="theme-btn tb-cosmic active" title="Cosmic Sunset" onclick="switchTheme('cosmic', this)"></div>
-    <div class="theme-btn tb-aurora" title="Aurora Glow" onclick="switchTheme('aurora', this)"></div>
-    <div class="theme-btn tb-ocean" title="Midnight Ocean" onclick="switchTheme('ocean', this)"></div>
-    <div class="theme-btn tb-cyberpunk" title="Cyberpunk Cyber" onclick="switchTheme('cyberpunk', this)"></div>
+    <button type="button" class="theme-btn tb-lab active" title="Engineering Lab" aria-label="Engineering Lab" aria-pressed="true" onclick="switchTheme('lab')"></button>
+    <button type="button" class="theme-btn tb-cosmic" title="Cosmic Sunset" aria-label="Cosmic Sunset" aria-pressed="false" onclick="switchTheme('cosmic')"></button>
+    <button type="button" class="theme-btn tb-aurora" title="Aurora Glow" aria-label="Aurora Glow" aria-pressed="false" onclick="switchTheme('aurora')"></button>
+    <button type="button" class="theme-btn tb-ocean" title="Midnight Ocean" aria-label="Midnight Ocean" aria-pressed="false" onclick="switchTheme('ocean')"></button>
+    <button type="button" class="theme-btn tb-cyberpunk" title="Cyberpunk Cyber" aria-label="Cyberpunk Cyber" aria-pressed="false" onclick="switchTheme('cyberpunk')"></button>
   </div>
 
   <!-- BOOT SCREEN -->
@@ -2884,11 +2886,11 @@
 
   <!-- NAVBAR -->
   <nav id="navbar">
-    <a href="#home" class="nav-brand">NAVEEN</a>
+    <a href="#home" class="nav-brand"><span class="nav-monogram" aria-hidden="true">NR</span><span>Naveen<span class="lab-brand-surname"> Reddy</span></span></a>
     <ul class="nav-links" id="nav-links">
       <a href="#home">Home</a>
-      <a href="#about">About Me</a>
       <a href="#services">Works</a>
+      <a href="#about">About Me</a>
       <a href="#education">Education</a>
       <a href="#skills">Skills</a>
       <a href="#certificates">Certificates</a>
@@ -2909,11 +2911,12 @@
           <span class="blink">▮</span> AVAILABLE FOR COLLABORATION
         </div>
         <p class="hero-hello">Hello, I'm</p>
-        <h1 class="hero-name">NAVEEN<br>REDDY</h1>
-        <div class="hero-role-wrap">And I'm a <span id="typewriter"></span><span class="blink">|</span></div>
+        <h1 class="hero-name">Naveen<br><span>Reddy</span></h1>
+        <div class="hero-role-wrap">And I'm a <span id="typewriter">AI &amp; ML Engineer</span><span class="blink">|</span></div>
         <p class="hero-bio">Full-stack engineering student specializing in AI-driven healthcare diagnostics and advanced
           software architectures. Bridging complex ML models with high-fidelity, responsive user interfaces.</p>
         <div class="hero-btns">
+          <a href="#services" class="btn-primary lab-work-link">View selected work <span aria-hidden="true">↓</span></a>
           <a href="#" onclick="alert('My updated resume is currently being finalized and will be available soon!'); return false;" class="btn-primary">
             <i class="fas fa-download"></i> DOWNLOAD CV
           </a>
@@ -2930,7 +2933,7 @@
               class="fab fa-github"></i></a>
         </div>
       </div>
-      <div class="hero-img-wrap">
+      <figure class="hero-img-wrap">
         <div class="hero-img-frame">
           <div class="hero-corner tl"></div>
           <div class="hero-corner tr"></div>
@@ -2938,6 +2941,94 @@
           <div class="hero-corner br"></div>
           <div class="hero-initials">GN</div>
           <img src="profile.jpg" alt="Naveen Reddy" class="hero-profile-img" />
+        </div>
+        <figcaption class="lab-portrait-caption"><span>Gujjula Naveen Reddy</span><span>NRCM · Class of 2028</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ═══════════ PROJECTS ═══════════ -->
+  <section id="services">
+    <div class="section-title">My Works</div>
+    <div class="section-subtitle">Selected technical projects — built under pressure, driven by impact.</div>
+    <div class="projects-grid">
+      <div class="project-card" style="cursor: pointer;"
+        onclick="openProjectModal('pharmacare', 'PharmaCare Pro', 'An AI-powered healthcare platform utilizing Graph Neural Network simulations to predict complex drug-drug interactions, wrapped in a high-fidelity dashboard engineered during an intensive 36-hour development sprint.', 'Healthcare AI', document.getElementById('ps-01').innerHTML)">
+        <img src="pharmacare.png" alt="PharmaCare Pro" class="proj-screenshot" />
+        <div class="project-copy">
+          <div class="proj-num">01</div>
+          <span class="proj-tag pt-blue">Healthcare AI</span>
+          <div class="proj-title">PharmaCare Pro</div>
+          <p class="proj-desc">An AI-powered healthcare platform utilizing Graph Neural Network simulations to predict
+            complex drug-drug interactions, wrapped in a high-fidelity dashboard engineered during an intensive 36-hour
+            development sprint.</p>
+          <div class="proj-stack" id="ps-01">
+            <span class="ps">Next.js</span>
+            <span class="ps">React</span>
+            <span class="ps">Tailwind CSS</span>
+            <span class="ps">GNNs</span>
+          </div>
+          <div class="proj-links" onclick="event.stopPropagation()">
+            <a href="https://github.com/Sunrisers25/Drug-Interaction-Checker" target="_blank" class="proj-link-btn">
+              <i class="fab fa-github"></i> GitHub
+            </a>
+            <a href="https://drug-interaction-checker-pearl.vercel.app/" target="_blank" class="proj-link-btn demo-btn">
+              <i class="fas fa-external-link-alt"></i> Live Demo
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card" style="cursor: pointer;"
+        onclick="openProjectModal('tbscreen', 'TB Screening System', 'An advanced medical imaging pipeline that automates tuberculosis screening. Integrates Grad-CAM activation mapping to visually highlight diagnostic regions of interest on chest X-rays for clinical validation.', 'Medical Imaging', document.getElementById('ps-02').innerHTML)">
+        <img src="tbscreen.png" alt="TB Screening System" class="proj-screenshot" />
+        <div class="project-copy">
+          <div class="proj-num">02</div>
+          <span class="proj-tag pt-green">Medical Imaging</span>
+          <div class="proj-title">TB Screening System</div>
+          <p class="proj-desc">An advanced medical imaging pipeline that automates tuberculosis screening. Integrates
+            Grad-CAM activation mapping to visually highlight diagnostic regions of interest on chest X-rays for clinical
+            validation.</p>
+          <div class="proj-stack" id="ps-02">
+            <span class="ps">Python</span>
+            <span class="ps">DenseNet121</span>
+            <span class="ps">Grad-CAM</span>
+          </div>
+          <div class="proj-links" onclick="event.stopPropagation()">
+            <a href="https://github.com/Sunrisers25/tb_screening_system" target="_blank" class="proj-link-btn">
+              <i class="fab fa-github"></i> GitHub
+            </a>
+            <a href="#" onclick="alert('This project is currently running on localhost for production/testing.'); return false;" class="proj-link-btn demo-btn">
+              <i class="fas fa-server"></i> Localhost
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card" style="cursor: pointer;"
+        onclick="openProjectModal('estimator', 'AI Motor Claim Estimator', 'An AI-powered computer vision platform utilizing YOLOv8 for automated vehicle damage detection, custom severity classification rules, a parts cost database, and dynamic ReportLab PDF claims report generation.', 'Computer Vision / AI', document.getElementById('ps-03').innerHTML)">
+        <img src="estimator.png" alt="AI Motor Claim Estimator" class="proj-screenshot" />
+        <div class="project-copy">
+          <div class="proj-num">03</div>
+          <span class="proj-tag pt-blue">Computer Vision / AI</span>
+          <div class="proj-title">AI Motor Claim Estimator</div>
+          <p class="proj-desc">An AI-powered computer vision platform utilizing YOLOv8 for automated vehicle damage
+            detection, custom severity classification rules, a parts cost database, and dynamic ReportLab PDF claims
+            report generation.</p>
+          <div class="proj-stack" id="ps-03">
+            <span class="ps">Python</span>
+            <span class="ps">YOLOv8</span>
+            <span class="ps">OpenCV</span>
+            <span class="ps">Streamlit</span>
+            <span class="ps">SQLite</span>
+            <span class="ps">ReportLab</span>
+          </div>
+          <div class="proj-links" onclick="event.stopPropagation()">
+            <a href="https://github.com/Sunrisers25/Motor-Claim-Estimator" target="_blank" class="proj-link-btn">
+              <i class="fab fa-github"></i> GitHub
+            </a>
+            <a href="#" onclick="alert('This project is currently running on localhost for production/testing.'); return false;" class="proj-link-btn demo-btn">
+              <i class="fas fa-server"></i> Localhost
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -3023,87 +3114,6 @@
             <i class="fas fa-gamepad"></i>
           </div>
           <span class="interest-name">Gaming</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════ PROJECTS ═══════════ -->
-  <section id="services">
-    <div class="section-title">My Works</div>
-    <div class="section-subtitle">Selected technical projects — built under pressure, driven by impact.</div>
-    <div class="projects-grid">
-      <div class="project-card" style="cursor: pointer;"
-        onclick="openProjectModal('pharmacare', 'PharmaCare Pro', 'An AI-powered healthcare platform utilizing Graph Neural Network simulations to predict complex drug-drug interactions, wrapped in a high-fidelity dashboard engineered during an intensive 36-hour development sprint.', 'Healthcare AI', document.getElementById('ps-01').innerHTML)">
-        <img src="pharmacare.png" alt="PharmaCare Pro" class="proj-screenshot" />
-        <div class="proj-num">01</div>
-        <span class="proj-tag pt-blue">Healthcare AI</span>
-        <div class="proj-title">PharmaCare Pro</div>
-        <p class="proj-desc">An AI-powered healthcare platform utilizing Graph Neural Network simulations to predict
-          complex drug-drug interactions, wrapped in a high-fidelity dashboard engineered during an intensive 36-hour
-          development sprint.</p>
-        <div class="proj-stack" id="ps-01">
-          <span class="ps">Next.js</span>
-          <span class="ps">React</span>
-          <span class="ps">Tailwind CSS</span>
-          <span class="ps">GNNs</span>
-        </div>
-        <div class="proj-links" onclick="event.stopPropagation()">
-          <a href="https://github.com/Sunrisers25/Drug-Interaction-Checker" target="_blank" class="proj-link-btn">
-            <i class="fab fa-github"></i> GitHub
-          </a>
-          <a href="https://drug-interaction-checker-pearl.vercel.app/" target="_blank" class="proj-link-btn demo-btn">
-            <i class="fas fa-external-link-alt"></i> Live Demo
-          </a>
-        </div>
-      </div>
-      <div class="project-card" style="cursor: pointer;"
-        onclick="openProjectModal('tbscreen', 'TB Screening System', 'An advanced medical imaging pipeline that automates tuberculosis screening. Integrates Grad-CAM activation mapping to visually highlight diagnostic regions of interest on chest X-rays for clinical validation.', 'Medical Imaging', document.getElementById('ps-02').innerHTML)">
-        <img src="tbscreen.png" alt="TB Screening System" class="proj-screenshot" />
-        <div class="proj-num">02</div>
-        <span class="proj-tag pt-green">Medical Imaging</span>
-        <div class="proj-title">TB Screening System</div>
-        <p class="proj-desc">An advanced medical imaging pipeline that automates tuberculosis screening. Integrates
-          Grad-CAM activation mapping to visually highlight diagnostic regions of interest on chest X-rays for clinical
-          validation.</p>
-        <div class="proj-stack" id="ps-02">
-          <span class="ps">Python</span>
-          <span class="ps">DenseNet121</span>
-          <span class="ps">Grad-CAM</span>
-        </div>
-        <div class="proj-links" onclick="event.stopPropagation()">
-          <a href="https://github.com/Sunrisers25/tb_screening_system" target="_blank" class="proj-link-btn">
-            <i class="fab fa-github"></i> GitHub
-          </a>
-          <a href="#" onclick="alert('This project is currently running on localhost for production/testing.'); return false;" class="proj-link-btn demo-btn">
-            <i class="fas fa-server"></i> Localhost
-          </a>
-        </div>
-      </div>
-      <div class="project-card" style="cursor: pointer;"
-        onclick="openProjectModal('estimator', 'AI Motor Claim Estimator', 'An AI-powered computer vision platform utilizing YOLOv8 for automated vehicle damage detection, custom severity classification rules, a parts cost database, and dynamic ReportLab PDF claims report generation.', 'Computer Vision / AI', document.getElementById('ps-03').innerHTML)">
-        <img src="estimator.png" alt="AI Motor Claim Estimator" class="proj-screenshot" />
-        <div class="proj-num">03</div>
-        <span class="proj-tag pt-blue">Computer Vision / AI</span>
-        <div class="proj-title">AI Motor Claim Estimator</div>
-        <p class="proj-desc">An AI-powered computer vision platform utilizing YOLOv8 for automated vehicle damage
-          detection, custom severity classification rules, a parts cost database, and dynamic ReportLab PDF claims
-          report generation.</p>
-        <div class="proj-stack" id="ps-03">
-          <span class="ps">Python</span>
-          <span class="ps">YOLOv8</span>
-          <span class="ps">OpenCV</span>
-          <span class="ps">Streamlit</span>
-          <span class="ps">SQLite</span>
-          <span class="ps">ReportLab</span>
-        </div>
-        <div class="proj-links" onclick="event.stopPropagation()">
-          <a href="https://github.com/Sunrisers25/Motor-Claim-Estimator" target="_blank" class="proj-link-btn">
-            <i class="fab fa-github"></i> GitHub
-          </a>
-          <a href="#" onclick="alert('This project is currently running on localhost for production/testing.'); return false;" class="proj-link-btn demo-btn">
-            <i class="fas fa-server"></i> Localhost
-          </a>
         </div>
       </div>
     </div>
@@ -3542,55 +3552,47 @@
 
   <script>
     /* ── Theme Switcher ── */
-    function switchTheme(themeName, element) {
-      if (themeName === 'cosmic') {
-        document.body.removeAttribute('data-theme');
-      } else {
-        document.body.setAttribute('data-theme', themeName);
-      }
-
+    const themePreferenceKey = 'naveen-portfolio-design';
+    function applyTheme(themeName) {
+      document.body.dataset.theme = themeName;
       document.querySelectorAll('.theme-btn').forEach(btn => {
-        btn.classList.remove('active');
+        const active = btn.classList.contains('tb-' + themeName);
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', String(active));
       });
-
-      if (element) {
-        element.classList.add('active');
-      } else {
-        const activeBtn = document.querySelector(`.tb-${themeName}`);
-        if (activeBtn) activeBtn.classList.add('active');
-      }
-
-      localStorage.setItem('naveen-portfolio-theme', themeName);
     }
 
-    // Load saved theme immediately
-    (function () {
-      const savedTheme = localStorage.getItem('naveen-portfolio-theme');
-      if (savedTheme) {
-        if (savedTheme === 'cosmic') {
-          document.body.removeAttribute('data-theme');
-        } else {
-          document.body.setAttribute('data-theme', savedTheme);
-        }
-        document.addEventListener('DOMContentLoaded', () => {
-          const btn = document.querySelector(`.tb-${savedTheme}`);
-          if (btn) {
-            document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-          }
-        });
+    function switchTheme(themeName) {
+      applyTheme(themeName);
+      try {
+        localStorage.setItem(themePreferenceKey, themeName);
+      } catch {
+        // Theme changes are still available without storage.
       }
-    })();
+    }
+
+    try {
+      const savedTheme = localStorage.getItem(themePreferenceKey);
+      if (['lab', 'cosmic', 'aurora', 'ocean', 'cyberpunk'].includes(savedTheme)) {
+        applyTheme(savedTheme);
+      }
+    } catch {
+      // Keep the default design when storage is unavailable.
+    }
 
     /* ── Boot screen ── */
-    window.addEventListener('load', () => {
-      setTimeout(() => {
-        const b = document.getElementById('boot-screen');
-        b.style.transition = 'opacity 0.6s';
-        b.style.opacity = '0';
-        setTimeout(() => b.style.display = 'none', 600);
-      }, 2400);
-    });
+    const bootScreen = document.getElementById('boot-screen');
+    if (document.body.dataset.theme === 'lab') {
+      bootScreen.style.display = 'none';
+    } else {
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          bootScreen.style.transition = 'opacity 0.6s';
+          bootScreen.style.opacity = '0';
+          setTimeout(() => bootScreen.style.display = 'none', 600);
+        }, 2400);
+      });
+    }
 
     /* ── Project details mapping ── */
     const projectDetails = {
@@ -3906,7 +3908,7 @@
     setTimeout(type, 2600);
 
     /* ── Active nav on scroll ── */
-    const sections = ['home', 'about', 'services', 'education', 'skills', 'certificates', 'teams', 'contact'];
+    const sections = ['home', 'services', 'about', 'education', 'skills', 'certificates', 'teams', 'contact'];
     window.addEventListener('scroll', () => {
       let cur = '';
       sections.forEach(id => {
@@ -3934,7 +3936,7 @@
 
     /* ── Contact form ── */
     /* EmailJS init — replace placeholders with your real keys from emailjs.com */
-    (function() { emailjs.init('YOUR_PUBLIC_KEY'); })();
+    window.emailjs?.init('YOUR_PUBLIC_KEY');
 
     function sendMsg() {
       const name  = document.getElementById('f-name').value.trim();
@@ -3958,11 +3960,11 @@
       btn.style.opacity = '0.7';
       btn.style.cursor  = 'not-allowed';
 
-      emailjs.send(
+      Promise.resolve().then(() => window.emailjs.send(
         'YOUR_SERVICE_ID',   // ← replace with your EmailJS service ID
         'YOUR_TEMPLATE_ID',  // ← replace with your EmailJS template ID
         { from_name: name, from_email: email, message: msg, to_name: 'Naveen Reddy' }
-      ).then(() => {
+      )).then(() => {
         btn.disabled = false; btn.innerHTML = orig;
         btn.style.opacity = '1'; btn.style.cursor = 'pointer';
         successEl.style.display = 'block';
@@ -3986,7 +3988,7 @@
     /* ─── CONSTELLATION PARTICLE NETWORK ─── */
     (function () {
       const canvas = document.getElementById('bg-canvas');
-      if (!canvas) return;
+      if (!canvas || bootScreen.style.display === 'none') return;
 
       const ctx = canvas.getContext('2d');
       let particles = [];
@@ -4076,8 +4078,7 @@
       }
 
       function animate() {
-        const bootScreen = document.getElementById('boot-screen');
-        if (!bootScreen || bootScreen.style.display === 'none') {
+        if (bootScreen.style.display === 'none') {
           // Stop animation and clear particles to free memory
           particles = [];
           return;
