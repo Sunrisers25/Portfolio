@@ -160,6 +160,9 @@ export const projects: Project[] = [
 
 export type Certificate = { id: string; name: string; issuer: string; date: string; category: string; file: string; credential?: string };
 export const certificates: Certificate[] = [
+  { id: 'avinya-2026', name: 'Avinya 2.0 2K26', issuer: 'Anurag University', date: '2026', category: 'Hackathon', file: 'AVINYA 2.0 2K26.pdf' },
+  { id: 'spec-hack-2026', name: 'SPEC Industry Hack 2K26', issuer: 'SPEC', date: '2026', category: 'Hackathon', file: 'SPEC INDUSTRY HACK 2K26.pdf' },
+  { id: 'summer-saas-mentor', name: 'Summer SaaS Mentor Certificate', issuer: 'Summer SaaS', date: '2026', category: 'Mentorship', file: 'Summer SaaS Mentor Certificate.pdf' },
   { id: 'knowation-techknow', name: 'Techknow 2.0 · 24-Hour Hackathon', issuer: 'Knowvation Learnings Pvt. Ltd.', date: '7–9 March 2025', category: 'Hackathon', file: 'Knowation Learning Hackathon.pdf' },
   { id: 'vynedam-mrdu', name: 'Vynedam Hackathon', issuer: 'MRDU', date: '2025', category: 'Hackathon', file: 'Vynedam Hackathon MRDU.pdf' },
   { id: 'rivicq-hwa26', name: 'Rivicq · Top 30 Teams', issuer: 'Aditya University', date: '18–20 December 2026', category: 'Hackathon', credential: 'HWA26-AWHD', file: 'HWA26-AWHD-GUJJULA_NAVEEN_REDDY.pdf' },
