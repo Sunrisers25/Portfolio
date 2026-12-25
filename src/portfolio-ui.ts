@@ -124,6 +124,7 @@ all('[data-photo-gallery]').forEach(gallery => {
   const eventFilter = gallery.querySelector<HTMLSelectElement>('[data-photo-event]');
   const categoryFilter = gallery.querySelector<HTMLSelectElement>('[data-photo-category]');
   const photos = [...gallery.querySelectorAll<HTMLElement>('[data-gallery]')];
+  const groups = [...gallery.querySelectorAll<HTMLElement>('[data-gallery-group]')];
   const empty = gallery.querySelector<HTMLElement>('[data-photo-empty]');
   const requestedEvent = new URLSearchParams(location.search).get('event');
   if (eventFilter && [...eventFilter.options].some(option => option.value === requestedEvent)) {
@@ -135,6 +136,9 @@ all('[data-photo-gallery]').forEach(gallery => {
         (eventFilter?.value && photo.dataset.galleryEvent !== eventFilter.value) ||
         (categoryFilter?.value && photo.dataset.gallery !== categoryFilter.value)
       );
+    }
+    for (const group of groups) {
+      group.hidden = !group.querySelector('[data-gallery]:not([hidden])');
     }
     if (empty) empty.hidden = photos.some(photo => !photo.hidden);
     window.dispatchEvent(new Event('portfolio:layout'));

@@ -56,9 +56,16 @@ test('achievement gallery is discoverable and supports multiple photos for one e
   assert.doesNotMatch(empty, /data-gallery-event=/);
   const event = achievements[0];
   const first = { src: '/media/example-team.webp', alt: 'Team at the event', category: 'Hackathons', caption: 'Team photo', width: 640, height: 480, achievementId: event.id };
-  const populated = achievementGalleryPage([first, { ...first, src: '/media/example-stage.webp', caption: 'Awards stage' }]);
+  const second = achievements[1];
+  const populated = achievementGalleryPage([
+    first,
+    { ...first, src: '/media/example-stage.webp', caption: 'Awards stage' },
+    { ...first, src: '/media/example-second.webp', achievementId: second.id }
+  ]);
   assert.match(populated, /data-photo-event/);
   assert.equal((populated.match(new RegExp(`data-gallery-event="${event.id}"`, 'g')) || []).length, 2);
+  assert.equal((populated.match(/data-gallery-group aria-labelledby=/g) || []).length, 2);
+  assert.match(populated, new RegExp(`<h2 id="photos-${second.id}">${second.name}</h2>`));
   assert.match(populated, /alt="Team at the event"/);
   assert.doesNotMatch(populated, /No event photos yet/);
 });
