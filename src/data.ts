@@ -159,6 +159,7 @@ export const projects: Project[] = [
 
 export type Certificate = { id: string; name: string; issuer: string; date: string; category: string; file: string; credential?: string };
 export const certificates: Certificate[] = [
+  { id: 'technidhi-2026', name: 'TECHNIDHI 2026 · Participation', issuer: 'TECHNIDHI', date: '2026', category: 'Hackathon', file: 'TECHNIDHI 2026 Participation Certificate.pdf' },
   { id: 'ai-fluency-framework', name: 'AI Fluency Framework & Foundations', issuer: 'Anthropic Education', date: '2026', category: 'Learning', file: 'Certificate for AI Fluency Framework & Foundations.pdf' },
   { id: 'claude-code-101', name: 'Claude Code 101', issuer: 'Anthropic Education', date: '2026', category: 'Learning', file: 'Certificate for Claude Code 101.pdf' },
   { id: 'claude-code-in-action', name: 'Claude Code in Action', issuer: 'Anthropic Education', date: '2026', category: 'Learning', file: 'Certificate for Claude Code in Action.pdf' },
