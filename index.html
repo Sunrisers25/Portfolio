@@ -2410,9 +2410,12 @@
     }
   </style>
   <link rel="stylesheet" href="engineering-lab.css" />
+  <link rel="stylesheet" href="portfolio-motion.css" />
+  <script type="module" src="portfolio-motion.js"></script>
 </head>
 
 <body data-theme="lab">
+  <div class="page-progress" aria-hidden="true"></div>
 
   <!-- NAVBAR -->
   <nav id="navbar">
@@ -2434,6 +2437,10 @@
 
   <!-- ═══════════ HERO ═══════════ -->
   <section id="home">
+    <div class="hero-depth" aria-hidden="true">
+      <div class="hero-orbit"></div>
+      <canvas class="hero-canvas"></canvas>
+    </div>
     <div class="hero-grid">
       <div>
         <div class="hero-tag">
@@ -3023,7 +3030,7 @@
   </div>
 
   <!-- PROJECT MODAL -->
-  <div id="project-modal" class="project-modal" onclick="closeModalOnOuter(event)">
+  <div id="project-modal" class="project-modal" data-lenis-prevent onclick="closeModalOnOuter(event)">
     <div class="modal-content">
       <span class="modal-close" onclick="closeProjectModal()">&times;</span>
       <div id="modal-body-content"></div>
@@ -3059,7 +3066,7 @@
       </div>
     </div>
 
-    <div class="ai-chat-body" id="ai-chat-body">
+    <div class="ai-chat-body" id="ai-chat-body" data-lenis-prevent>
       <!-- Chat history is injected here -->
     </div>
 
@@ -3369,7 +3376,7 @@
     function closeProjectModal() {
       const modal = document.getElementById('project-modal');
       modal.classList.remove('show');
-      document.body.style.overflow = 'auto';
+      document.body.style.removeProperty('overflow');
     }
 
     function closeModalOnOuter(e) {
@@ -3386,9 +3393,14 @@
       'Healthcare Tech Builder',
       'Hackathon Competitor'
     ];
+    const typingMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let ri = 0, ci = 0, deleting = false;
     function type() {
       const el = document.getElementById('typewriter');
+      if (typingMotion.matches) {
+        el.textContent = roles[0];
+        return;
+      }
       const cur = roles[ri];
       if (!deleting) {
         el.textContent = cur.slice(0, ++ci);
@@ -3399,7 +3411,7 @@
       }
       setTimeout(type, deleting ? 40 : 80);
     }
-    setTimeout(type, 2600);
+    if (!typingMotion.matches) setTimeout(type, 2600);
 
     /* ── Active nav on scroll ── */
     const sections = ['home', 'services', 'about', 'education', 'skills', 'certificates', 'teams', 'contact'];
@@ -3413,26 +3425,6 @@
         a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
       });
     });
-
-    /* ── Scroll reveals ── */
-    if ('IntersectionObserver' in window && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-      const revealObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(({ isIntersecting, target }) => {
-          if (!isIntersecting) return;
-          target.classList.add('scroll-reveal');
-          observer.unobserve(target);
-        });
-      }, { rootMargin: '0px 0px -5% 0px' });
-
-      document.querySelectorAll([
-        '.section-heading', '.project-card', '.about-grid > div:first-child', '.stat-box',
-        '.about-interests-wrap', '.edu-card', '.skill-cat-card', '.skills-icons',
-        '.cert-card', '.activity-item', '.contact-grid > div', 'footer'
-      ].join(', ')).forEach(element => {
-        const { top, bottom } = element.getBoundingClientRect();
-        if (top >= window.innerHeight || bottom <= 0) revealObserver.observe(element);
-      });
-    }
 
     /* ── Mobile nav ── */
     function toggleNav() {
