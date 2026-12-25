@@ -159,6 +159,7 @@ export const projects: Project[] = [
 
 export type Certificate = { id: string; name: string; issuer: string; date: string; category: string; file: string; credential?: string };
 export const certificates: Certificate[] = [
+  { id: 'codesprint-2026', name: 'CodeSprint 2K26 · 2nd Prize', issuer: 'CodeSprint', date: '2026', category: 'Hackathon', file: 'CodeSprint-2026 Certificate.pdf' },
   { id: 'technidhi-2026', name: 'TECHNIDHI 2026 · Participation', issuer: 'TECHNIDHI', date: '2026', category: 'Hackathon', file: 'TECHNIDHI 2026 Participation Certificate.pdf' },
   { id: 'ai-fluency-framework', name: 'AI Fluency Framework & Foundations', issuer: 'Anthropic Education', date: '2026', category: 'Learning', file: 'Certificate for AI Fluency Framework & Foundations.pdf' },
   { id: 'claude-code-101', name: 'Claude Code 101', issuer: 'Anthropic Education', date: '2026', category: 'Learning', file: 'Certificate for Claude Code 101.pdf' },
@@ -182,7 +183,7 @@ export const certificates: Certificate[] = [
 
 export type Achievement = { id: string; name: string; result: string; year: number; certificate?: string; project?: string; team?: string; announcement?: string; verification?: string };
 export const achievements: Achievement[] = [
-  { id: 'codesprint-2026', name: 'CodeSprint 2K26', result: '2nd Prize', year: 2026 },
+  { id: 'codesprint-2026', name: 'CodeSprint 2K26', result: '2nd Prize', year: 2026, certificate: 'codesprint-2026' },
   { id: 'spec-hack-2026', name: 'SPEC Industry Hack 2K26', result: 'First Prize', year: 2026, certificate: 'spec-hack-2026' },
   { id: 'avinya-2026', name: 'Avinya 2.0 2K26', result: 'Domain First Prize', year: 2026, certificate: 'avinya-2026' },
   { id: 'avinya-2025', name: 'Avinya 2K25', result: 'Top 15 finish', year: 2025, certificate: 'avinya', project: 'pharmacare-pro', verification: repo('Drug-Interaction-Checker') },
