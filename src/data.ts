@@ -198,6 +198,7 @@ export const achievements: Achievement[] = [
   { id: 'avinya-2025', name: 'Avinya 2K25', result: 'Top 15 finish', year: 2025, certificate: 'avinya', project: 'pharmacare-pro', verification: repo('Drug-Interaction-Checker') },
   { id: 'codestorm-2025', name: 'CODESTORM 2K25', result: 'Second Prize', year: 2025, certificate: 'codestorm-2025' },
   { id: 'nyxora-2026', name: 'NYXORA 2K26', result: 'Shortlisted in Top 25 teams', year: 2026, certificate: 'nyxora' },
+  { id: 'utkarsh-2026', name: 'Utkarsh 2026', result: 'Hackathon participation', year: 2026, certificate: 'utkarsh-2026', verification: repo('Remote-Care-Swarnandhra-Hackathon') },
   { id: 'codestorm-2024', name: 'CODESTORM 2024', result: 'Active participation', year: 2024, certificate: 'codestorm-2024' }
 ];
 
